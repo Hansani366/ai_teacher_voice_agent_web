@@ -9,7 +9,7 @@ agent in the browser on a phone or a laptop. The voice runs on LiveKit.
 - How to run and test: [docs/how_to_run_and_test.md](docs/how_to_run_and_test.md)
 - Deployment: [docs/deployment_guide.md](docs/deployment_guide.md)
 - All documents and the team guides they refer to: [docs/README.md](docs/README.md)
-- UI design: [ux/ui_ux_v3.html](ux/ui_ux_v3.html) (open it in a browser) and PNG exports of the lesson screens in [ux/screens/](ux/screens/)
+- UI design: [ux/ui_ux_v3.html](ux/ui_ux_v3.html) (open it in a browser); [ux/ui_ux_v2.html](ux/ui_ux_v2.html) is the earlier version
 
 ## What the student can do
 
@@ -45,7 +45,7 @@ Browser (web/) ──HTTPS──> Nginx ──/api──> API (backend/) ──>
 | `agent/` | LiveKit Agents 1.9 worker in Python. Gemini Live or the STT then LLM then TTS pipeline. |
 | `backend/` | FastAPI and PostgreSQL. Student routes and agent tool routes. Lessons are JSON files in `backend/lessons/`. |
 | `web/` | React and Vite and TypeScript with `livekit-client`. Mobile first. Light and dark mode. Self-hosted fonts (Noto Sans Sinhala, Nunito). |
-| `ux/` | The UI design (`ui_ux_v3.html`) and a PNG of each lesson screen (`screens/`). |
+| `ux/` | The UI design (`ui_ux_v3.html`) and its earlier version (`ui_ux_v2.html`). |
 | `docs/` | The SRS and the ISD and the psychology notes and the deployment guide. `docs/references/` has copies of the team guides. |
 
 ### Voice approach
