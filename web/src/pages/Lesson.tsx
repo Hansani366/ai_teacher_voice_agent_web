@@ -1,4 +1,4 @@
-// The lesson and quiz screen (SRS 3.9.3), as designed in ux/ui_ux.html:
+// The lesson and quiz screen (SRS 3.9.3), as designed in ux/ui_ux_v3.html:
 // the mascot with the agent's state (listening, thinking, speaking, right,
 // try again, wrong), the example or question in large text (FR-013, FR-025),
 // what the agent heard (FR-023), a type box for answers (FR-026), the big mic
