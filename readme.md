@@ -6,6 +6,7 @@ agent in the browser on a phone or a laptop. The voice runs on LiveKit.
 
 - Requirements: [docs/requirements.md](docs/requirements.md) (the SRS)
 - Industry rules: [docs/industry_scope.md](docs/industry_scope.md) (the ISD). The users are children. When a rule and a feature request disagree the rule wins.
+- How to run and test: [docs/how_to_run_and_test.md](docs/how_to_run_and_test.md)
 - Deployment: [docs/deployment_guide.md](docs/deployment_guide.md)
 - All documents and the team guides they refer to: [docs/README.md](docs/README.md)
 
@@ -80,7 +81,7 @@ npm run dev
 npm run build                                      # type check and build
 ```
 
-For a local test set `OTP_TEST_CODE=123456` and `REQUIRE_TEACHER_REVIEW=false` in `.env`. The microphone works on `http://localhost`. On any other address it needs HTTPS.
+For a local test set `OTP_TEST_CODE=123456` and `REQUIRE_TEACHER_REVIEW=false` in `.env`. The full steps and a test script are in [docs/how_to_run_and_test.md](docs/how_to_run_and_test.md). The microphone works on `http://localhost`. On any other address it needs HTTPS.
 
 ## Docker
 
