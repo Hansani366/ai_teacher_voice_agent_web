@@ -4,8 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#2E7D46" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#111B15" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#2E7D46" />
+    <script>
+      // Light or dark before the first paint, as src/theme.ts decides it
+      (function () {
+        var c = localStorage.getItem("ai_teacher.theme");
+        var d = c === "dark" || (c !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        if (d) document.querySelector('meta[name="theme-color"]').setAttribute("content", "#111B15");
+      })();
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>AI ගුරුවරයා</title>
   </head>

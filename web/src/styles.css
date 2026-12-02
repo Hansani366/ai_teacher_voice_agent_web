@@ -2,7 +2,8 @@
    yellow and coral, with Aliya the elephant, the learning path map, coins,
    stickers and the treasure. Every text pair is WCAG AA in
    both themes. Mobile first: every screen must work from 360px wide with no
-   side scroll (NFR-002). Light and dark follow the phone's setting. */
+   side scroll (NFR-002). Light and dark follow the phone's setting unless
+   Settings pins one: theme.ts sets <html data-theme="light|dark">. */
 
 /* ---------- fonts (self-hosted, see public/fonts/OFL.txt) ---------- */
 @font-face {
@@ -40,7 +41,7 @@
 
 /* ---------- design tokens ---------- */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #F5FAF2; --surface: #FFFFFF; --surface-2: #EAF3E6; --text: #18261E; --muted: #48594F; --border: #CFDDCB;
   --leaf: #2E7D46; --on-leaf: #FFFFFF; --leaf-bg: #DDF1E1; --leaf-text: #23663A; --leaf-press: #1F5E33;
   --sky: #23709F; --on-sky: #FFFFFF; --sky-bg: #DCEEFA; --sky-text: #1D5E86; --sky-soft: #8CC4EA;
@@ -63,8 +64,8 @@
   color: var(--text);
   -webkit-text-size-adjust: 100%;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
+:root[data-theme="dark"] {
+  color-scheme: dark;
     --bg: #111B15; --surface: #1B2820; --surface-2: #23332A; --text: #EEF6EF; --muted: #B3C4B8; --border: #33473B;
     --leaf: #6CCB88; --on-leaf: #0D1A11; --leaf-bg: #1E3A28; --leaf-text: #8FE0A7; --leaf-press: #4FA96B;
     --sky: #7BBEEB; --on-sky: #0D1A11; --sky-bg: #17324A; --sky-text: #A9D6F5; --sky-soft: #3F7CA6;
@@ -76,7 +77,6 @@
     --map-land: #1F3628; --map-land2: #264331; --map-hill: #2F5A3B; --map-hill-row: #3D7049; --map-water: #1E4A66;
     --map-water2: #2A5D7C; --map-sand: #4A4024; --map-path: #5C5030; --map-edge: #7A6838; --map-dash: #F8CF5E;
     --map-tree: #3F7D4A; --map-tree2: #2C5E36; --map-trunk: #6B4A33; --map-cloud: #3A4A52; --map-roof: #C8604A; --map-wall: #D9CBA0;
-  }
 }
 
 /* ---------- motion (transform and opacity only; reduced motion = fades) ---------- */
@@ -621,3 +621,17 @@ button.mic-btn { cursor: pointer; }
   display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 22px; font-weight: 800;
 }
 .partner-site { font-size: 20px; font-weight: 800; color: var(--leaf-text); }
+
+/* ---------- settings: light or dark ---------- */
+.theme-card { border: 0; margin: 0; min-width: 0; }
+.theme-card legend { float: left; width: 100%; padding: 0; }
+.theme-options { clear: both; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.theme-option { position: relative; display: block; cursor: pointer; }
+.theme-option span {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-height: 72px; padding: 8px 6px; border-radius: 18px; border: 2px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 15px; font-weight: 700; text-align: center; line-height: 1.3;
+}
+.theme-option input:checked + span { border-color: var(--leaf); background: var(--leaf-bg); color: var(--leaf-text); }
+.theme-option input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
+.theme-hint { margin: 0; }
