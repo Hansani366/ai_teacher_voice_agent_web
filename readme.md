@@ -9,7 +9,7 @@ agent in the browser on a phone or a laptop. The voice runs on LiveKit.
 - How to run and test: [docs/how_to_run_and_test.md](docs/how_to_run_and_test.md)
 - Deployment: [docs/deployment_guide.md](docs/deployment_guide.md)
 - All documents and the team guides they refer to: [docs/README.md](docs/README.md)
-- UI design: [ux/ui_ux_v3.html](ux/ui_ux_v3.html) (open it in a browser); [ux/ui_ux_v2.html](ux/ui_ux_v2.html) is the earlier version
+- UI design: [ux/ui_ux_v4.html](ux/ui_ux_v4.html) (open it in a browser); [ux/ui_ux_v3.html](ux/ui_ux_v3.html) and [ux/ui_ux_v2.html](ux/ui_ux_v2.html) are earlier versions
 
 ## What the student can do
 
@@ -18,11 +18,13 @@ agent in the browser on a phone or a laptop. The voice runs on LiveKit.
 | Sign up | Name and grade and the parent's mobile number. The parent ticks the consent box and enters the SMS code (FR-001 to FR-003). |
 | Login | The parent's number and an SMS code. One number can have up to three students (FR-004 and FR-007). |
 | Welcome | Aliya the elephant waves hello. Sign up or log in. |
-| Home | Topics for the grade. A "Continue" button for the suggested topic. The streak and the minutes left today. |
+| Home | A learning path map. Each topic of the grade is a stop on the path, and Aliya stands at the next one. A finished stop gives 20 coins. The treasure at the end opens when every stop is done. The coins, the stops done, the minutes left today and the streak. |
 | Lesson | Aliya the elephant shows the agent's state (listening, thinking, speaking) with the state in text under her. The round mic button starts the lesson. Stop is in the header. The English example in large text. What the agent heard. |
 | Quiz | The question as text with the gap. Answer by voice or in the type box. Footprints show the progress. A green card for right, a yellow card with a hint for a near miss, a blue card with the answer and a Sinhala explanation for wrong. The score card at the end. |
-| Progress | Topics done and the best score. "Practise again" below 60%. |
-| Settings | Change the grade. Log out. Delete my data. |
+| Progress | Topics done and the best score. "Practise again" below 60%. The stickers collected. |
+| Stickers | Six animal stickers for learning goals, such as the first lesson or a full quiz score. A new sticker also shows on the score card. |
+| Treasure | A celebration when the whole path is done. It gives the Golden Elephant sticker. |
+| Settings | Change the grade. About this app. Log out. Delete my data. |
 
 All UI text is Sinhala and sits in one file: `web/src/text.ts` (NFR-003).
 
@@ -45,7 +47,7 @@ Browser (web/) ──HTTPS──> Nginx ──/api──> API (backend/) ──>
 | `agent/` | LiveKit Agents 1.9 worker in Python. Gemini Live or the STT then LLM then TTS pipeline. |
 | `backend/` | FastAPI and PostgreSQL. Student routes and agent tool routes. Lessons are JSON files in `backend/lessons/`. |
 | `web/` | React and Vite and TypeScript with `livekit-client`. Mobile first. Light and dark mode. Self-hosted fonts (Noto Sans Sinhala, Nunito). |
-| `ux/` | The UI design (`ui_ux_v3.html`) and its earlier version (`ui_ux_v2.html`). |
+| `ux/` | The UI design (`ui_ux_v4.html`) and its earlier versions (`ui_ux_v3.html`, `ui_ux_v2.html`). |
 | `docs/` | The SRS and the ISD and the psychology notes and the deployment guide. `docs/references/` has copies of the team guides. |
 
 ### Voice approach

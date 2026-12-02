@@ -129,6 +129,12 @@ def delete_me(student: Student = Depends(current_student), db: Session = Depends
 @router.get("/topics")
 def topics(student: Student = Depends(current_student), db: Session = Depends(get_db)) -> dict:
     """Topics for the student's grade with their progress (FR-008, FR-035, FR-036)."""
+    # Topics the student opened at least twice in the same mode. The web app gives the
+    # "Keep going" sticker for it (ux/ui_ux_v4.html). Read from the sessions table:
+    # no new data is stored (ISD-002).
+    repeated = set(db.scalars(
+        select(LessonSession.topic_id).where(LessonSession.student_id == student.id)
+        .group_by(LessonSession.topic_id, LessonSession.mode).having(func.count() >= 2)))
     out = []
     for t in topics_for_grade(db, student.grade):
         p = db.get(Progress, (student.id, t.id))
@@ -138,6 +144,7 @@ def topics(student: Student = Depends(current_student), db: Session = Depends(ge
             "best_score": p.best_score if p else None,
             "practise_again": bool(p and p.best_score is not None and p.best_score < config.WEAK_SCORE),
             "in_progress": bool(p and not p.lesson_done and p.last_step > 0),
+            "repeated": t.id in repeated,
         })
     # FR-018: suggest the first topic that is not finished, else the first weak one
     suggested = next((t["id"] for t in out if not t["lesson_done"]), None) or \

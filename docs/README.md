@@ -14,7 +14,7 @@ Everything this project needs is in this folder. So the repo works on its own.
 
 ## UI design
 
-The design is outside this folder, in `ux/` at the repo root. `ux/ui_ux_v3.html` is the design file: a bundled page, so open it in a browser. It has the design tokens, the mascot states, every lesson screen in light and dark, and the home, progress and settings screens. `ux/ui_ux_v2.html` is the earlier version.
+The design is outside this folder, in `ux/` at the repo root. `ux/ui_ux_v4.html` is the design file: a bundled page, so open it in a browser. It has the design tokens, the mascot states, every lesson screen in light and dark, the learning path map, the progress, stickers, settings and about screens, and the treasure celebration. `ux/ui_ux_v3.html` and `ux/ui_ux_v2.html` are earlier versions.
 
 ## References
 

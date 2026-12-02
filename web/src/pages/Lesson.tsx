@@ -1,12 +1,15 @@
-// The lesson and quiz screen (SRS 3.9.3), as designed in ux/ui_ux_v3.html:
+// The lesson and quiz screen (SRS 3.9.3), as designed in ux/ui_ux_v4.html:
 // the mascot with the agent's state (listening, thinking, speaking, right,
 // try again, wrong), the example or question in large text (FR-013, FR-025),
 // what the agent heard (FR-023), a type box for answers (FR-026), the big mic
-// button that starts the lesson, the score (FR-031) and the end message.
+// button that starts the lesson, the score (FR-031), the end message and any
+// sticker the child earned in this session.
 
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 
-import { api, type Mode } from "../api";
+import { api, currentProfile, type Mode, type Topic } from "../api";
+import { StickerArt } from "../Art";
+import { STICKERS, earnedStickers, treasureOpened, type StickerId } from "../game";
 import { Feet, Icon, Mascot, StopIcon, type Look } from "../Mascot";
 import { go } from "../router";
 import { t } from "../text";
@@ -22,18 +25,45 @@ function useMinutesLeft(endsAt: number | null): number | null {
   return endsAt === null ? null : Math.max(0, Math.ceil((endsAt - now) / 60_000));
 }
 
-/** The English name of the topic for the header chip. Not needed to run the lesson. */
-function useTopicTitle(topicId: string): string {
-  const [title, setTitle] = useState("");
+/** The topics when the screen opens: the English name of the topic for the
+ *  header chip, and the stickers the child had before this session. Not needed
+ *  to run the lesson, so an error only leaves them out. */
+function useTopicsAtStart(topicId: string): { title: string; before: Topic[] | null } {
+  const [state, setState] = useState<{ title: string; before: Topic[] | null }>({ title: "", before: null });
   useEffect(() => {
     let alive = true;
     api.topics().then(
-      (list) => alive && setTitle(list.topics.find((x) => x.id === topicId)?.title_en ?? ""),
+      (list) => alive && setState({
+        title: list.topics.find((x) => x.id === topicId)?.title_en ?? "",
+        before: list.topics,
+      }),
       () => undefined,
     );
     return () => { alive = false; };
   }, [topicId]);
-  return title;
+  return state;
+}
+
+/** Stickers earned in this session: loaded again when the end card shows. */
+function useNewStickers(before: Topic[] | null, ended: boolean): StickerId[] {
+  const [fresh, setFresh] = useState<StickerId[]>([]);
+  useEffect(() => {
+    if (!ended || before === null) return;
+    let alive = true;
+    const p = currentProfile();
+    const opened = p ? treasureOpened(p.id) : false;
+    const had = earnedStickers(before, opened);
+    api.topics().then(
+      (list) => {
+        if (!alive) return;
+        const now = earnedStickers(list.topics, opened);
+        setFresh(STICKERS.filter((id) => now.has(id) && !had.has(id)));
+      },
+      () => undefined,
+    );
+    return () => { alive = false; };
+  }, [ended, before]);
+  return fresh;
 }
 
 const GAP = /_{2,}/;
@@ -62,7 +92,7 @@ export function Lesson({ topicId, mode }: { topicId: string; mode: Mode }) {
   const s = useLesson(topicId, mode);
   const [typed, setTyped] = useState("");
   const minutesLeft = useMinutesLeft(s.endsAt);
-  const topicTitle = useTopicTitle(topicId);
+  const { title: topicTitle, before } = useTopicsAtStart(topicId);
   const live = s.phase === "live";
   const shownResult = s.result && ["right", "try_again", "wrong", "unclear"].includes(s.result.result)
     ? s.result : null;
@@ -112,6 +142,7 @@ export function Lesson({ topicId, mode }: { topicId: string; mode: Mode }) {
     s.score ? s.answers[i + 1] === true : s.answers[i + 1] !== undefined);
 
   const showEnd = s.score !== null || s.phase === "ended";
+  const newStickers = useNewStickers(before, showEnd);
 
   return (
     <div className="lesson">
@@ -147,6 +178,7 @@ export function Lesson({ topicId, mode }: { topicId: string; mode: Mode }) {
           ended={s.phase === "ended"}
           onRestart={() => void restart()}
           error={s.error}
+          newStickers={newStickers}
         />
       ) : (
         <main className="wrap lesson-main">
@@ -280,7 +312,7 @@ function ResultCard({ result, question }: { result: Result; question: string }) 
   );
 }
 
-function EndCard({ look, score, feet, reason, ended, onRestart, error }: {
+function EndCard({ look, score, feet, reason, ended, onRestart, error, newStickers }: {
   look: Look;
   score: { right: number; total: number; percent: number } | null;
   feet: boolean[];
@@ -288,6 +320,7 @@ function EndCard({ look, score, feet, reason, ended, onRestart, error }: {
   ended: boolean;
   onRestart: () => void;
   error: string;
+  newStickers: StickerId[];
 }) {
   const good = score ? score.percent >= 60 : true;
   const title = score || reason === "finished" ? t.status.score : t.sessionOver;
@@ -318,6 +351,15 @@ function EndCard({ look, score, feet, reason, ended, onRestart, error }: {
           </>
         )}
         {message && <p className="end-text">{message}</p>}
+        {newStickers.map((id) => (
+          <div key={id} className="new-sticker fade" role="status">
+            <div className="a-pop new-sticker-art"><StickerArt id={id} earned size={76} plain /></div>
+            <div className="new-sticker-text">
+              <span className="new-sticker-title">{t.newSticker}</span>
+              <span>{t.stickers[id].name}: {t.stickers[id].got}</span>
+            </div>
+          </div>
+        ))}
         {error && <p className="error" role="alert">{error}</p>}
         <div className="end-actions">
           {score && good && <>{home(true, t.nextLesson)}{again(false, t.practiseAgainShort)}</>}

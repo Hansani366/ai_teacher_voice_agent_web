@@ -2,7 +2,7 @@ import { Suspense, lazy, useState } from "react";
 
 import { currentProfile, loadProfiles } from "./api";
 import { Login, Otp, Profiles, Signup, Welcome } from "./pages/Auth";
-import { Home, Progress, Settings } from "./pages/Student";
+import { About, Home, Progress, Settings, Stickers, Treasure } from "./pages/Student";
 import { go, usePath } from "./router";
 
 // The lesson screen holds livekit-client, the largest part of the app.
@@ -44,6 +44,12 @@ export default function App() {
       return <Progress />;
     case "settings":
       return <Settings />;
+    case "stickers":
+      return <Stickers />;
+    case "about":
+      return <About />;
+    case "treasure":
+      return <Treasure />;
     case "lesson": {
       const [topicId, mode] = rest;
       if (!topicId) break;

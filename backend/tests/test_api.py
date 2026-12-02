@@ -94,6 +94,10 @@ def test_lesson_resume_and_end(client, student):
     me = client.get("/api/me", headers=student).json()
     assert me["streak_days"] == 1 and me["minutes_left_today"] <= 57
 
+    # Two lessons on the same topic: "repeated" (the "Keep going" sticker in the web app)
+    topics = {t["id"]: t for t in client.get("/api/topics", headers=student).json()["topics"]}
+    assert topics["articles"]["repeated"] and not topics["present-simple"]["repeated"]
+
 
 def test_daily_limit(client, student, monkeypatch):
     from ai_teacher_api import config

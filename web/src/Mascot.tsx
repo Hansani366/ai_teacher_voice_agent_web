@@ -1,4 +1,4 @@
-// Aliya, the helper elephant (ux/ui_ux_v3.html, "Mascot states"). The shapes,
+// Aliya, the helper elephant (ux/ui_ux_v4.html, "Mascot states"). The shapes,
 // classes and transform origins are copied from the design, so the CSS
 // animations in styles.css move the same parts. The mascot is always
 // aria-hidden: the state is said in the text under it.
@@ -8,14 +8,50 @@ import type { CSSProperties } from "react";
 export type Look =
   | "idle" | "connecting" | "listening" | "thinking" | "speaking"
   | "right" | "try_again" | "wrong" | "score"
+  // The treasure: the score look in a festive cloth and necklace
+  | "festive"
   // The still head in the app header
   | "logo";
 
 const o = (x: number, y: number, extra?: CSSProperties): CSSProperties => ({ transformOrigin: `${x}px ${y}px`, ...extra });
 
 const ROOT: Partial<Record<Look, string>> = {
-  idle: "a-breathe", right: "a-hop", try_again: "a-tilt", score: "a-cheer",
+  idle: "a-breathe", right: "a-hop", try_again: "a-tilt", score: "a-cheer", festive: "a-cheer",
 };
+
+/** The Golden Elephant sticker: the same elephant in gold. */
+const GOLD = { "--ele": "#F2B630", "--ele-ear": "#FFE08A", "--ele-dark": "#B9811A" } as CSSProperties;
+
+/** The festive cloth on the head and the necklace (treasure celebration). */
+function Costume() {
+  const gold = "#F2B630";
+  const dots: [number, number, number][] = [
+    [92, 76, 3], [110, 72, 3], [128, 76, 3], [101, 84, 3], [119, 84, 3],
+    [84, 92, 3.4], [98, 96, 3.4], [110, 97, 3.4], [122, 96, 3.4], [136, 92, 3.4],
+  ];
+  return (
+    <>
+      <path d="M72 60 Q110 38 148 60 L140 86 Q110 98 80 86 Z" fill="var(--coral)" stroke={gold} strokeWidth="4" strokeLinejoin="round" />
+      <path d="M84 66 Q110 52 136 66" stroke={gold} strokeWidth="3" fill="none" />
+      {dots.map(([cx, cy, r]) => <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} fill={gold} />)}
+      <circle cx="110" cy="58" r="6" fill="var(--sky)" stroke={gold} strokeWidth="2.5" />
+    </>
+  );
+}
+
+function Necklace() {
+  const beads: [number, number, string][] = [
+    [66, 132, "var(--coral)"], [80, 142, "#FFFFFF"], [96, 148, "var(--coral)"],
+    [124, 148, "var(--coral)"], [140, 142, "#FFFFFF"], [154, 132, "var(--coral)"],
+  ];
+  return (
+    <>
+      {beads.map(([cx, cy, fill]) => (
+        <g key={cx}><circle cx={cx} cy={cy} r="7" fill={fill} /><circle cx={cx} cy={cy} r="2.6" fill="#F2B630" /></g>
+      ))}
+    </>
+  );
+}
 
 function Ears({ look }: { look: Look }) {
   const flap = look === "listening";
@@ -38,7 +74,7 @@ function Eyes({ look }: { look: Look }) {
   if (look === "idle") {
     return <path d="M83 100 q7 6 14 0 M123 100 q7 6 14 0" fill="none" stroke="var(--ink)" strokeWidth="3.5" strokeLinecap="round" />;
   }
-  if (look === "right" || look === "score") {
+  if (look === "right" || look === "score" || look === "festive") {
     return <path d="M83 102 q7 -9 14 0 M123 102 q7 -9 14 0" fill="none" stroke="var(--ink)" strokeWidth="4" strokeLinecap="round" />;
   }
   if (look === "thinking") {
@@ -67,7 +103,7 @@ function Eyes({ look }: { look: Look }) {
 }
 
 function Trunk({ look }: { look: Look }) {
-  if (look === "connecting" || look === "score") {
+  if (look === "connecting" || look === "score" || look === "festive") {
     // Trunk up: waves hello when connecting, cheers on the score
     return (
       <g className={look === "connecting" ? "a-wavetrunk" : ""} style={o(110, 116)}>
@@ -139,6 +175,7 @@ function Extras({ look }: { look: Look }) {
     case "right":
       return <Confetti more={false} />;
     case "score":
+    case "festive":
       return <Confetti more />;
     case "try_again":
       return (
@@ -161,18 +198,21 @@ function Extras({ look }: { look: Look }) {
   }
 }
 
-export function Mascot({ look, size = 200 }: { look: Look; size?: number }) {
+export function Mascot({ look, size = 200, gold = false }: { look: Look; size?: number; gold?: boolean }) {
   return (
     // key: a new look restarts the one-shot animations (hop, pop, tilt)
-    <svg key={look} className="m mascot" aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 220 220">
+    <svg key={look} className="m mascot" aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 220 220"
+         style={gold ? GOLD : undefined}>
       {look === "listening" && (
         <circle className="a-pulse" cx="110" cy="110" r="98" fill="none" stroke="var(--sky)" strokeWidth="6" style={o(110, 110)} />
       )}
       <g className={ROOT[look] ?? ""} style={o(110, 190)}>
         <Ears look={look} />
         <ellipse cx="110" cy="100" rx="54" ry="52" fill="var(--ele)" />
+        {look === "festive" && <Costume />}
         <path d="M110 50 C104 40 106 30 116 26 C120 36 118 44 110 50 Z" fill="var(--leaf)" />
         <path d="M110 50 L114 34" stroke="var(--leaf-press)" strokeWidth="2" strokeLinecap="round" />
+        {look === "festive" && <Necklace />}
         <circle cx="78" cy="120" r="8" fill="var(--cheek)" opacity=".4" />
         <circle cx="142" cy="120" r="8" fill="var(--cheek)" opacity=".4" />
         <Eyes look={look} />
@@ -217,6 +257,8 @@ const ICONS = {
   mic: "M5 11a7 7 0 0 0 14 0M12 18v3",
   clock: "M12 7v5l3 2",
   home: "M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6",
+  map: "M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14",
+  star: "M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z",
   chart: "M5 20V12M12 20V5M19 20v-9M3 20h18",
   sliders: "M4 7h10M18 7h2M4 17h4M12 17h8",
   play: "M8 5l11 7-11 7z",

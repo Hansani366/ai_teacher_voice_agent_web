@@ -1,6 +1,8 @@
 // REST calls to the backend (/api, see backend/src/ai_teacher_api/routes/student.py)
 // and the student profiles saved on this device.
 
+import { forgetTreasure } from "./game";
+
 export interface Profile {
   id: number;
   name: string;
@@ -24,6 +26,8 @@ export interface Topic {
   best_score: number | null;
   practise_again: boolean;
   in_progress: boolean;
+  /** Started at least twice in the same mode (the "Keep going" sticker) */
+  repeated: boolean;
 }
 
 export interface TopicList {
@@ -77,6 +81,7 @@ export function setCurrentProfile(id: number | null): void {
 /** Remove one profile from this device (log out or after its data is deleted). */
 export function forgetProfile(id: number): void {
   saveProfiles(loadProfiles().filter((p) => p.id !== id));
+  forgetTreasure(id);
   if (currentProfile() === null) setCurrentProfile(null);
 }
 
