@@ -1,0 +1,60 @@
+{
+  "id": "present-simple",
+  "order": 3,
+  "title_en": "Present simple tense",
+  "title_si": "සරල වර්තමාන කාලය",
+  "grade_from": 6,
+  "grade_to": 8,
+  "is_published": true,
+  "reviewed_by_teacher": false,
+  "items": [
+    {"type": "explanation", "text_si": "Present simple කාලය භාවිතා කරන්නේ හැමදාම කරන දේවල් සහ පුරුදු ගැන කියන්න."},
+    {"type": "explanation", "text_si": "I, you, we, they එක්ක ක්‍රියාපදය වෙනස් වෙන්නේ නැහැ."},
+    {"type": "example", "text_en": "I play cricket every Sunday.", "text_si": "මම හැම ඉරිදාම ක්‍රිකට් ගහනවා."},
+    {"type": "explanation", "text_si": "He, she, it එක්ක ක්‍රියාපදයට s හෝ es එකතු වෙනවා."},
+    {"type": "example", "text_en": "She goes to school every day.", "text_si": "ඇය හැමදාම පාසල් යනවා."},
+    {"type": "example", "text_en": "My father reads the newspaper in the morning.", "text_si": "මගේ තාත්තා උදේට පත්තරය කියවනවා."},
+    {"type": "explanation", "text_si": "ප්‍රශ්න සහ නිෂේධ වාක්‍යවලට do සහ does භාවිතා කරනවා. Does එක්ක ක්‍රියාපදයට s එකතු වෙන්නේ නැහැ."},
+    {"type": "example", "text_en": "Do you like mangoes?", "text_si": "ඔයා අඹවලට කැමතිද?"},
+    {"type": "example", "text_en": "He does not eat meat.", "text_si": "ඔහු මස් කන්නේ නැහැ."},
+    {"type": "example", "text_en": "The sun rises in the east.", "text_si": "ඉර උදාවෙන්නේ නැගෙනහිරින්."}
+  ],
+  "quiz": [
+    {
+      "question": "Fill the gap with the verb go: She ___ to school every day.",
+      "accepted_answers": ["goes", "she goes to school every day"],
+      "explanation_si": "She එක්ක ක්‍රියාපදයට es එකතු වෙනවා. ඒ නිසා go යන්න goes වෙනවා.",
+      "hint_si": "She එක්ක ක්‍රියාපදය වෙනස් වෙනවා. මතකද?"
+    },
+    {
+      "question": "Fill the gap with the verb eat: I ___ rice for lunch.",
+      "accepted_answers": ["eat", "i eat rice for lunch"],
+      "explanation_si": "I එක්ක ක්‍රියාපදය වෙනස් වෙන්නේ නැහැ. ඒ නිසා eat.",
+      "hint_si": "I එක්ක ක්‍රියාපදයට s එකතු වෙනවද?"
+    },
+    {
+      "question": "Fill the gap with the verb play: My brother ___ football.",
+      "accepted_answers": ["plays", "my brother plays football"],
+      "explanation_si": "My brother කියන්නේ he වගේ. ඒ නිසා play යන්න plays වෙනවා.",
+      "hint_si": "My brother කියන්නේ he ද they ද?"
+    },
+    {
+      "question": "Choose do or does: ___ your mother cook dinner?",
+      "accepted_answers": ["does", "does your mother cook dinner"],
+      "explanation_si": "Your mother කියන්නේ she වගේ. She එක්ක does භාවිතා කරනවා.",
+      "hint_si": "Your mother කියන්නේ she වගේ."
+    },
+    {
+      "question": "Make this sentence negative: They play tennis.",
+      "accepted_answers": ["they do not play tennis"],
+      "explanation_si": "They එක්ක do not භාවිතා කරනවා. They do not play tennis.",
+      "hint_si": "They එක්ක do ද does ද?"
+    },
+    {
+      "question": "Fill the gap with the verb boil: Water ___ at 100 degrees.",
+      "accepted_answers": ["boils", "water boils at 100 degrees", "water boils at one hundred degrees"],
+      "explanation_si": "Water කියන්නේ it වගේ. ඒ නිසා boil යන්න boils වෙනවා.",
+      "hint_si": "Water කියන්නේ it වගේ."
+    }
+  ]
+}

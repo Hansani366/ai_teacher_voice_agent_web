@@ -1,0 +1,59 @@
+{
+  "id": "articles",
+  "order": 1,
+  "title_en": "Nouns and articles (a, an, the)",
+  "title_si": "නාම පද සහ a, an, the",
+  "grade_from": 6,
+  "grade_to": 7,
+  "is_published": true,
+  "reviewed_by_teacher": false,
+  "items": [
+    {"type": "explanation", "text_si": "A සහ an භාවිතා කරන්නේ එක දෙයක් ගැන මුල් වතාවට කියනකොට."},
+    {"type": "explanation", "text_si": "ස්වර ශබ්දයකින් පටන් ගන්න වචනයකට an භාවිතා කරනවා. ස්වර කියන්නේ a, e, i, o, u. අනෙක් වචනවලට a භාවිතා කරනවා."},
+    {"type": "example", "text_en": "I have a cat.", "text_si": "මට පූසෙක් ඉන්නවා."},
+    {"type": "example", "text_en": "She eats an apple.", "text_si": "ඇය ඇපල් ගෙඩියක් කනවා."},
+    {"type": "example", "text_en": "We saw an elephant at the zoo.", "text_si": "අපි සත්තු වත්තේදී අලියෙක් දැක්කා."},
+    {"type": "explanation", "text_si": "The භාවිතා කරන්නේ අපි දැනටමත් දන්න දෙයක් ගැන කියනකොට. ලෝකයේ එකම එකක් තියෙන දේවල් එක්කත් the භාවිතා කරනවා."},
+    {"type": "example", "text_en": "I have a cat. The cat is black.", "text_si": "මට පූසෙක් ඉන්නවා. ඒ පූසා කළු පාටයි."},
+    {"type": "example", "text_en": "The moon is bright tonight.", "text_si": "අද රෑ හඳ හොඳට එළියයි."},
+    {"type": "example", "text_en": "Please close the door.", "text_si": "කරුණාකරලා දොර වහන්න."}
+  ],
+  "quiz": [
+    {
+      "question": "Fill the gap with a or an: I have ___ umbrella.",
+      "accepted_answers": ["an", "i have an umbrella"],
+      "explanation_si": "Umbrella පටන් ගන්නේ u කියන ස්වර ශබ්දයෙන්. ඒ නිසා an.",
+      "hint_si": "Umbrella පටන් ගන්න ශබ්දය ගැන හිතන්න."
+    },
+    {
+      "question": "Fill the gap with a or an: She has ___ dog.",
+      "accepted_answers": ["a", "she has a dog"],
+      "explanation_si": "Dog පටන් ගන්නේ d කියන ශබ්දයෙන්. ඒක ස්වරයක් නෙවෙයි. ඒ නිසා a.",
+      "hint_si": "Dog පටන් ගන්නේ ස්වරයකින්ද?"
+    },
+    {
+      "question": "Fill the gap: ___ sun is very hot today.",
+      "accepted_answers": ["the", "the sun is very hot today"],
+      "explanation_si": "ලෝකයේ තියෙන්නේ එක ඉරක් විතරයි. ඒ නිසා the.",
+      "hint_si": "ලෝකයේ ඉරවල් කීයක් තියෙනවද?"
+    },
+    {
+      "question": "Fill the gap with a or an: My uncle eats ___ egg every morning.",
+      "accepted_answers": ["an", "my uncle eats an egg every morning"],
+      "explanation_si": "Egg පටන් ගන්නේ e කියන ස්වරයෙන්. ඒ නිසා an.",
+      "hint_si": "Egg පටන් ගන්න අකුර ස්වරයක්ද?"
+    },
+    {
+      "question": "Fill the gap: I bought a book. ___ book is very interesting.",
+      "accepted_answers": ["the", "the book is very interesting"],
+      "explanation_si": "අපි දැනටමත් ඒ පොත ගැන කිව්වා. ඒ නිසා දෙවෙනි වතාවට the.",
+      "hint_si": "අපි මේ පොත ගැන දැනටමත් දන්නවද?"
+    },
+    {
+      "question": "Fill the gap with a or an: There is ___ orange on the table.",
+      "accepted_answers": ["an", "there is an orange on the table"],
+      "explanation_si": "Orange පටන් ගන්නේ o කියන ස්වරයෙන්. ඒ නිසා an.",
+      "hint_si": "Orange පටන් ගන්න අකුර ගැන හිතන්න."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# Every image builds from the repo root (docker-compose.yml: context: .),
+# so this one file covers agent/, backend/ and web/.
+
+# Secrets: provided at run time by docker-compose (env_file + volume), never baked in
+.env
+*.env
+!sample.env
+vertex_ai_service_account_key.json
+
+# Local virtualenvs and node_modules: each image builds its own,
+# and a copied macOS .venv or node_modules would overwrite it
+**/.venv/
+**/node_modules/
+web/dist/
+
+# Local state and build noise
+.git/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/*.db
+.DS_Store
+**/.DS_Store
+.idea/
+.vscode/
+
+# Not needed at run time
+docs/
+readme.md
+CLAUDE.md
+backend/tests/

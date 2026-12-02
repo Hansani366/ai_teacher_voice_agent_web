@@ -1,0 +1,110 @@
+from ai_teacher_api.answers import is_correct, normalize
+from conftest import AGENT
+
+
+def test_normalize_and_accepted_answers():
+    assert normalize("They DON'T play tennis!") == "they do not play tennis"
+    assert is_correct("Goes.", ["goes", "she goes to school every day"])
+    assert is_correct("she goes to school every day", ["goes", "she goes to school every day"])
+    assert not is_correct("go", ["goes"])
+    assert not is_correct("   ", ["goes"])
+
+
+def test_signup_needs_consent(client):
+    r = client.post("/api/auth/signup", json={
+        "name": "A", "grade": 7, "parent_phone": "0771234567", "consent": False})
+    assert r.status_code == 422
+
+
+def test_bad_phone_is_rejected(client):
+    r = client.post("/api/auth/signup", json={
+        "name": "A", "grade": 7, "parent_phone": "12345", "consent": True})
+    assert r.status_code == 422
+
+
+def test_wrong_otp(client):
+    client.post("/api/auth/signup", json={
+        "name": "A", "grade": 7, "parent_phone": "0771234567", "consent": True})
+    r = client.post("/api/auth/verify", json={"parent_phone": "0771234567", "code": "000000"})
+    assert r.status_code == 400
+
+
+def test_topics_follow_grade(client, student):
+    ids = [t["id"] for t in client.get("/api/topics", headers=student).json()["topics"]]
+    assert ids == ["articles", "present-simple"]
+    client.patch("/api/me", json={"grade": 8}, headers=student)
+    ids = [t["id"] for t in client.get("/api/topics", headers=student).json()["topics"]]
+    assert ids == ["present-simple"]
+
+
+def test_agent_routes_need_the_key(client, student):
+    sid = client.post("/api/sessions", json={"topic_id": "articles"}, headers=student).json()["session_id"]
+    assert client.get(f"/api/agent/sessions/{sid}/summary").status_code == 401
+
+
+def test_quiz_flow_second_chance_and_score(client, student):
+    r = client.post("/api/sessions", json={"topic_id": "present-simple", "mode": "quiz"}, headers=student)
+    assert r.status_code == 200, r.text
+    sid = r.json()["session_id"]
+    base = f"/api/agent/sessions/{sid}"
+
+    q = client.post(f"{base}/quiz/next", headers=AGENT).json()
+    assert q["number"] == 1 and "accepted_answers" not in q  # ISD-026: never the answer
+
+    # Unclear answers are not marked wrong (FR-030)
+    assert client.post(f"{base}/quiz/check", json={"question_id": q["question_id"], "answer_text": " "},
+                       headers=AGENT).json()["result"] == "unclear"
+    # First wrong try gets a hint, the same question comes back (FR-032)
+    r = client.post(f"{base}/quiz/check", json={"question_id": q["question_id"], "answer_text": "go"},
+                    headers=AGENT).json()
+    assert r["result"] == "try_again" and "correct_answer" not in r
+    assert client.post(f"{base}/quiz/next", headers=AGENT).json()["second_try"] is True
+    r = client.post(f"{base}/quiz/check", json={"question_id": q["question_id"], "answer_text": "gone"},
+                    headers=AGENT).json()
+    assert r["result"] == "wrong" and r["correct_answer"] == "goes"
+
+    # Answer the rest correctly
+    answers = {"present-simple-q2": "eat", "present-simple-q3": "plays", "present-simple-q4": "does",
+               "present-simple-q5": "They don't play tennis", "present-simple-q6": "boils"}
+    while True:
+        q = client.post(f"{base}/quiz/next", headers=AGENT).json()
+        if q.get("quiz_complete"):
+            break
+        r = client.post(f"{base}/quiz/check", json={
+            "question_id": q["question_id"], "answer_text": answers[q["question_id"]]}, headers=AGENT).json()
+        assert r["result"] == "right"
+    assert r["quiz_complete"] and r["right"] == 5 and r["total"] == 6 and r["percent"] == 83
+
+    topic = next(t for t in client.get("/api/topics", headers=student).json()["topics"]
+                 if t["id"] == "present-simple")
+    assert topic["best_score"] == 83 and not topic["practise_again"]
+
+
+def test_lesson_resume_and_end(client, student):
+    sid = client.post("/api/sessions", json={"topic_id": "articles"}, headers=student).json()["session_id"]
+    base = f"/api/agent/sessions/{sid}"
+    assert client.get(f"{base}/topic", headers=AGENT).json()["resume_from_step"] == 1
+    step = client.post(f"{base}/step", json={"step": 4}, headers=AGENT).json()
+    assert step["text_en"] == "She eats an apple."
+    client.post(f"{base}/end", json={"end_reason": "student_left", "minutes": 3.2}, headers=AGENT)
+
+    # The next session continues from step 4 (FR-017)
+    sid2 = client.post("/api/sessions", json={"topic_id": "articles"}, headers=student).json()["session_id"]
+    assert client.get(f"/api/agent/sessions/{sid2}/topic", headers=AGENT).json()["resume_from_step"] == 4
+    me = client.get("/api/me", headers=student).json()
+    assert me["streak_days"] == 1 and me["minutes_left_today"] <= 57
+
+
+def test_daily_limit(client, student, monkeypatch):
+    from ai_teacher_api import config
+    monkeypatch.setattr(config, "DAILY_LIMIT_MIN", 5.0)
+    sid = client.post("/api/sessions", json={"topic_id": "articles"}, headers=student).json()["session_id"]
+    client.post(f"/api/agent/sessions/{sid}/end", json={"end_reason": "finished", "minutes": 4.5}, headers=AGENT)
+    r = client.post("/api/sessions", json={"topic_id": "articles"}, headers=student)
+    assert r.status_code == 429 and r.json()["detail"] == "daily_limit"
+
+
+def test_delete_me(client, student):
+    client.post("/api/sessions", json={"topic_id": "articles"}, headers=student)
+    assert client.delete("/api/me", headers=student).json()["deleted"]
+    assert client.get("/api/me", headers=student).status_code == 401
