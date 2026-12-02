@@ -108,6 +108,26 @@ def test_daily_limit(client, student, monkeypatch):
     assert r.status_code == 429 and r.json()["detail"] == "daily_limit"
 
 
+def test_minutes_count_from_local_midnight(client, student, monkeypatch):
+    """A session in the first hours of the local day counts for today. Local midnight
+    in UTC+14 is 10:00 UTC the day before, so this fails if the day start is not
+    turned into UTC before the query (SQLite compares the times as text)."""
+    from datetime import timedelta, timezone
+
+    from ai_teacher_api import config, learning
+    from ai_teacher_api.db import SessionLocal
+    from ai_teacher_api.models import LessonSession
+    monkeypatch.setattr(config, "TIMEZONE", "Etc/GMT-14")
+    sid = client.post("/api/sessions", json={"topic_id": "articles"}, headers=student).json()["session_id"]
+    client.post(f"/api/agent/sessions/{sid}/end", json={"end_reason": "finished", "minutes": 5}, headers=AGENT)
+    with SessionLocal() as db:
+        # Stored in UTC, as the app does (auth.now)
+        start = learning._local_day_start().astimezone(timezone.utc) + timedelta(seconds=30)
+        db.get(LessonSession, sid).started_at = start
+        db.commit()
+    assert client.get("/api/me", headers=student).json()["minutes_left_today"] == 55
+
+
 def test_delete_me(client, student):
     client.post("/api/sessions", json={"topic_id": "articles"}, headers=student)
     assert client.delete("/api/me", headers=student).json()["deleted"]

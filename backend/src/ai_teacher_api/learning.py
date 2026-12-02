@@ -1,7 +1,7 @@
 """Lesson, quiz and progress rules shared by the student and agent routes."""
 
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from sqlalchemy import select
@@ -22,8 +22,10 @@ def local_today() -> date:
 
 
 def _local_day_start() -> datetime:
+    """The start of today in TIMEZONE, given in UTC. Times are stored in UTC, and
+    SQLite drops the timezone when it compares, so the bound must be UTC too."""
     tz = ZoneInfo(config.TIMEZONE)
-    return datetime.combine(local_today(), datetime.min.time(), tzinfo=tz)
+    return datetime.combine(local_today(), datetime.min.time(), tzinfo=tz).astimezone(timezone.utc)
 
 
 # ---------- topics ----------
