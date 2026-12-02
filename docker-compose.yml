@@ -1,0 +1,82 @@
+# The AI Teacher: database, API, voice agent and web app.
+# Built on the server from this cloned repo: docker compose up -d --build
+# All services share one bridge network. Only the web container has a port on
+# the host, and only on 127.0.0.1: the host Nginx adds HTTPS in front of it.
+# The LiveKit server runs elsewhere (LIVEKIT_URL in .env).
+name: ai-teacher
+
+services:
+  # PostgreSQL. The data lives in the db-data volume.
+  db:
+    image: postgres:16
+    container_name: ai-teacher-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ai_teacher}
+      POSTGRES_USER: ${POSTGRES_USER:-ai_teacher}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # FastAPI: student routes for the web app and tool routes for the agent.
+  # It creates the tables and loads backend/lessons/ at start.
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: ai-teacher-api:latest
+    container_name: ai-teacher-api
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-ai_teacher}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-ai_teacher}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # The voice agent (LiveKit worker). It connects out to LIVEKIT_URL and calls the API.
+  agent:
+    build:
+      context: .
+      dockerfile: agent/Dockerfile
+    image: hutch-ai-teacher-sinhala-agent:latest
+    # The container name and AI_AGENT_NAME share this identifier. Change them together.
+    container_name: hutch-ai-teacher-sinhala-agent
+    env_file:
+      - .env
+    environment:
+      BACKEND_URL: http://api:8000
+      GOOGLE_APPLICATION_CREDENTIALS: /app/vertex_ai_service_account_key.json
+    volumes:
+      # Vertex AI service account key, kept next to this file (gitignored).
+      # The container runs as UID 10001, so the file must be readable by it.
+      - ./vertex_ai_service_account_key.json:/app/vertex_ai_service_account_key.json:ro
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  # The React app, served by Nginx. /api goes to the api container (web/nginx.conf).
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    image: ai-teacher-web:latest
+    container_name: ai-teacher-web
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8030}:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  db-data:
+
+networks:
+  default:
+    driver: bridge
