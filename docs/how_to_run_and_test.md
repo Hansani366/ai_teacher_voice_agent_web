@@ -306,8 +306,9 @@ docker compose down -v     # also deletes the database volume
 | --- | --- |
 | The API stops with "Missing required settings" | Set `JWT_SECRET` and `AGENT_API_KEY` in `.env`. `JWT_SECRET` needs 32 characters or more. |
 | The home page shows no topics | Set `REQUIRE_TEACHER_REVIEW=false`. The sample lessons are not checked by a teacher yet. |
-| Start shows "හඬ සේවාව තවම සූදානම් නැත" | `LIVEKIT_URL` or the LiveKit key or secret is empty in `.env`. |
-| Start connects but the agent never speaks | The agent is not running. Or its `AI_AGENT_NAME` is different from the API's. Both read the same `.env`, so restart both after a change. |
+| The mic button shows "හඬ සේවාව තවම සූදානම් නැත" | `LIVEKIT_URL` or the LiveKit key or secret is empty in `.env`. |
+| The screen stays on "සම්බන්ධ වෙමින්…" and the agent never speaks | The agent is not running. Or its `AI_AGENT_NAME` is different from the API's. Both read the same `.env`, so restart both after a change. A lesson started before the agent was running never gets an agent: go back and start a new one. |
+| The browser console says "v1 RTC path not found" | Not a problem. The LiveKit server is older than `livekit-client`, which then uses the older path and connects. |
 | The agent log says "Project is required for VertexAI" | Set `VERTEX_PROJECT` in `.env`. |
 | Every session fails at once | Run `check_live`. A model option may not be supported. Also try `NOISE_CANCELLATION=false`. |
 | The browser does not ask for the microphone | Use `http://localhost`. Any other address needs HTTPS. |
