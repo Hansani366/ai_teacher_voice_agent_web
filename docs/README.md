@@ -12,6 +12,10 @@ Everything this project needs is in this folder. So the repo works on its own.
 | [how_to_run_and_test.md](how_to_run_and_test.md) | How to run the app on your own computer. Automatic checks, API tests with curl and a test script for a voice lesson. |
 | [deployment_guide.md](deployment_guide.md) | How to deploy the app on a VPS with HTTPS. Then run a test lesson. |
 
+## UI design
+
+The design is outside this folder, in `ux/` at the repo root. `ux/ui_ux.html` is the design file: a bundled page, so open it in a browser. It has the design tokens, the mascot states and every lesson screen in light and dark. `ux/screens/` has a PNG of each screen, so you can see them without the browser.
+
 ## References
 
 The SRS and the ISD refer to these guides (REF-05 to REF-10 and REF-13 in the SRS). They are copies of the Cybergate team guides taken on 02-12-2026.

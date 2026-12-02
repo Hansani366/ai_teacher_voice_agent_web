@@ -9,6 +9,7 @@ agent in the browser on a phone or a laptop. The voice runs on LiveKit.
 - How to run and test: [docs/how_to_run_and_test.md](docs/how_to_run_and_test.md)
 - Deployment: [docs/deployment_guide.md](docs/deployment_guide.md)
 - All documents and the team guides they refer to: [docs/README.md](docs/README.md)
+- UI design: [ux/ui_ux.html](ux/ui_ux.html) (open it in a browser) and PNG exports of every screen in [ux/screens/](ux/screens/)
 
 ## What the student can do
 
@@ -16,9 +17,10 @@ agent in the browser on a phone or a laptop. The voice runs on LiveKit.
 | --- | --- |
 | Sign up | Name and grade and the parent's mobile number. The parent ticks the consent box and enters the SMS code (FR-001 to FR-003). |
 | Login | The parent's number and an SMS code. One number can have up to three students (FR-004 and FR-007). |
+| Welcome | Aliya the elephant waves hello. Sign up or log in. |
 | Home | Topics for the grade. A "Continue" button for the suggested topic. The streak and the minutes left today. |
-| Lesson | Big Start and Stop buttons. The agent's state ("listening" or "speaking"). The English example in large text. What the agent heard. |
-| Quiz | The question as text. Answer by voice or in the type box. The result and the score. |
+| Lesson | Aliya the elephant shows the agent's state (listening, thinking, speaking) with the state in text under her. The round mic button starts the lesson. Stop is in the header. The English example in large text. What the agent heard. |
+| Quiz | The question as text with the gap. Answer by voice or in the type box. Footprints show the progress. A green card for right, a yellow card with a hint for a near miss, a blue card with the answer and a Sinhala explanation for wrong. The score card at the end. |
 | Progress | Topics done and the best score. "Practise again" below 60%. |
 | Settings | Change the grade. Log out. Delete my data. |
 
@@ -32,7 +34,7 @@ Browser (web/) ──HTTPS──> Nginx ──/api──> API (backend/) ──>
    └──WebRTC──> LiveKit server <── agent (agent/) ── X-Agent-Key ──┘
 ```
 
-1. The student taps Start. The API checks the daily limit and creates a session row.
+1. The student taps the mic button. The API checks the daily limit and creates a session row.
 2. The API returns a short-lived LiveKit token. The token sends the agent into room `lesson-<session id>` with the session id as metadata.
 3. The agent reads the lesson and the quiz through its function tools. Each tool calls the API under `/api/agent/sessions/<id>/...`. So the agent can reach only that one session.
 4. The agent sends the example and the question and the result to the screen on the text stream `lesson.screen`.
@@ -42,7 +44,8 @@ Browser (web/) ──HTTPS──> Nginx ──/api──> API (backend/) ──>
 | --- | --- |
 | `agent/` | LiveKit Agents 1.9 worker in Python. Gemini Live or the STT then LLM then TTS pipeline. |
 | `backend/` | FastAPI and PostgreSQL. Student routes and agent tool routes. Lessons are JSON files in `backend/lessons/`. |
-| `web/` | React and Vite and TypeScript with `livekit-client`. Mobile first. Light and dark mode. |
+| `web/` | React and Vite and TypeScript with `livekit-client`. Mobile first. Light and dark mode. Self-hosted fonts (Noto Sans Sinhala, Nunito). |
+| `ux/` | The UI design (`ui_ux.html`) and a PNG of each screen (`screens/`). |
 | `docs/` | The SRS and the ISD and the psychology notes and the deployment guide. `docs/references/` has copies of the team guides. |
 
 ### Voice approach
