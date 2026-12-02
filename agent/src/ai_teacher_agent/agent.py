@@ -136,9 +136,13 @@ class AiTeacherAgent(Agent):
         """
         r = await self.client.check_answer(question_id, answer_text)
         result = r.get("result") or "error"
+        # The hint (try_again) and the explanation (wrong) come only after the
+        # student answered, so the screen never shows the answer early (ISD-026).
         await show_on_screen(self.job_ctx, {"type": "result", "result": result,
                                             "answer": answer_text,
-                                            "correct_answer": r.get("correct_answer")})
+                                            "correct_answer": r.get("correct_answer"),
+                                            "hint_si": r.get("hint_si"),
+                                            "explanation_si": r.get("explanation_si")})
         if result == "right":
             out = "right: praise the student in one short sentence."
         elif result == "try_again":

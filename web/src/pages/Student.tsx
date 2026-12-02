@@ -64,8 +64,8 @@ export function Home() {
           <header className="hello">
             <h1>{t.hello(me.data.name.split(" ")[0])}</h1>
             <div className="chips">
-              {me.data.streak_days > 0 && <span className="chip">🔥 {t.streak(me.data.streak_days)}</span>}
-              <span className="chip">⏱ {t.minutesLeft(me.data.minutes_left_today)}</span>
+              {me.data.streak_days > 0 && <span className="chip sun">{t.streak(me.data.streak_days)}</span>}
+              <span className="chip sky">{t.minutesLeft(me.data.minutes_left_today)}</span>
             </div>
           </header>
         )}
@@ -74,7 +74,7 @@ export function Home() {
         {!me.data && !error && <p>{t.wait}</p>}
 
         {suggested && !noMinutes && (
-          <button className="btn primary big continue" onClick={() => go(`lesson/${suggested.id}/lesson`)}>
+          <button className="btn primary big continue btn-press" onClick={() => go(`lesson/${suggested.id}/lesson`)}>
             <span>{t.continue}</span>
             <small>{suggested.title_si}</small>
           </button>
@@ -92,9 +92,9 @@ export function Home() {
                     <span lang="en">{topic.title_en}</span>
                   </div>
                   <div className="row">
-                    <button className="btn" disabled={noMinutes}
+                    <button className="btn primary btn-press" disabled={noMinutes}
                             onClick={() => go(`lesson/${topic.id}/lesson`)}>{t.lesson}</button>
-                    <button className="btn" disabled={noMinutes}
+                    <button className="btn btn-press" disabled={noMinutes}
                             onClick={() => go(`lesson/${topic.id}/quiz`)}>{t.quiz}</button>
                   </div>
                 </li>
@@ -124,7 +124,7 @@ export function Progress() {
                 <span lang="en">{topic.title_en}</span>
               </div>
               <p className="status">
-                {topic.lesson_done ? `✓ ${t.lessonDone}` : topic.in_progress ? t.inProgress : t.notStarted}
+                {topic.lesson_done ? t.lessonDone : topic.in_progress ? t.inProgress : t.notStarted}
                 {" · "}
                 {topic.best_score === null ? t.noScore : t.bestScore(topic.best_score)}
               </p>

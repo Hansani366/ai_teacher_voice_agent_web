@@ -24,6 +24,8 @@ export interface Result {
   result: string;
   answer: string;
   correct_answer: string | null;
+  hint_si?: string | null;
+  explanation_si?: string | null;
 }
 
 export interface Score {
@@ -49,6 +51,9 @@ export function useLesson(topicId: string, mode: Mode) {
   const [card, setCard] = useState<Card | null>(null);
   const [result, setResult] = useState<Result | null>(null);
   const [score, setScore] = useState<Score | null>(null);
+  // The final result of each quiz question by number: true = right, false = wrong
+  const [answers, setAnswers] = useState<Record<number, boolean>>({});
+  const questionRef = useRef(0);
   const [heard, setHeard] = useState("");
   const [endReason, setEndReason] = useState<string | null>(null);
   const [error, setError] = useState("");
@@ -65,12 +70,21 @@ export function useLesson(topicId: string, mode: Mode) {
         break;
       case "question":
         setCard({ type: "question", text: msg.text, number: msg.number, total: msg.total });
+        questionRef.current = msg.number;
         setResult(null);
         setHeard("");
         break;
-      case "result":
-        setResult({ result: msg.result, answer: msg.answer, correct_answer: msg.correct_answer });
+      case "result": {
+        setResult({
+          result: msg.result, answer: msg.answer, correct_answer: msg.correct_answer,
+          hint_si: msg.hint_si, explanation_si: msg.explanation_si,
+        });
+        const n = questionRef.current;
+        if (n && (msg.result === "right" || msg.result === "wrong")) {
+          setAnswers((a) => ({ ...a, [n]: msg.result === "right" }));
+        }
         break;
+      }
       case "score":
         setScore({ right: msg.right, total: msg.total, percent: msg.percent });
         break;
@@ -87,6 +101,8 @@ export function useLesson(topicId: string, mode: Mode) {
     setCard(null);
     setResult(null);
     setScore(null);
+    setAnswers({});
+    questionRef.current = 0;
     setHeard("");
     setEndReason(null);
 
@@ -181,7 +197,7 @@ export function useLesson(topicId: string, mode: Mode) {
   useEffect(() => () => void roomRef.current?.disconnect(), []);
 
   return {
-    phase, agentState, card, result, score, heard, endReason, error, endsAt, audioBlocked,
+    phase, agentState, card, result, score, answers, heard, endReason, error, endsAt, audioBlocked,
     start, stop, sendAnswer, resumeAudio,
   };
 }
