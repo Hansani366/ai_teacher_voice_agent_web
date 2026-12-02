@@ -1,4 +1,4 @@
-// Aliya, the helper elephant (ux/ui_ux.html, "Mascot states"). The shapes,
+// Aliya, the helper elephant (ux/ui_ux_v3.html, "Mascot states"). The shapes,
 // classes and transform origins are copied from the design, so the CSS
 // animations in styles.css move the same parts. The mascot is always
 // aria-hidden: the state is said in the text under it.
@@ -7,7 +7,9 @@ import type { CSSProperties } from "react";
 
 export type Look =
   | "idle" | "connecting" | "listening" | "thinking" | "speaking"
-  | "right" | "try_again" | "wrong" | "score";
+  | "right" | "try_again" | "wrong" | "score"
+  // The still head in the app header
+  | "logo";
 
 const o = (x: number, y: number, extra?: CSSProperties): CSSProperties => ({ transformOrigin: `${x}px ${y}px`, ...extra });
 
@@ -57,7 +59,7 @@ function Eyes({ look }: { look: Look }) {
     );
   }
   return (
-    <g className="a-blink" style={o(110, 98)}>
+    <g className={look === "logo" ? "" : "a-blink"} style={o(110, 98)}>
       <circle cx="90" cy="98" r="8" fill="var(--ink)" /><circle cx="130" cy="98" r="8" fill="var(--ink)" />
       <circle cx="92" cy="95" r="2.8" fill="#FFFFFF" /><circle cx="132" cy="95" r="2.8" fill="#FFFFFF" />
     </g>
@@ -83,7 +85,7 @@ function Trunk({ look }: { look: Look }) {
 }
 
 function Mouth({ look }: { look: Look }) {
-  if (look === "idle") return null;
+  if (look === "idle" || look === "logo") return null;
   if (look === "speaking") {
     return <ellipse className="a-talk" cx="134" cy="132" rx="7" ry="5" fill="var(--coral-text)" style={o(134, 132)} />;
   }
@@ -183,13 +185,13 @@ export function Mascot({ look, size = 200 }: { look: Look; size?: number }) {
 }
 
 /** Elephant footprints: one for each quiz question. */
-export function Feet({ filled, total }: { filled: boolean[]; total: number }) {
+export function Feet({ filled, total, size = 26 }: { filled: boolean[]; total: number; size?: number }) {
   return (
     <div className="feet" aria-hidden="true">
       {Array.from({ length: total }, (_, i) => {
         const color = filled[i] ? "var(--leaf)" : "var(--border)";
         return (
-          <svg key={i} aria-hidden="true" focusable="false" width="26" height="24" viewBox="0 0 26 24">
+          <svg key={i} aria-hidden="true" focusable="false" width={size} height={Math.round(size * 24 / 26)} viewBox="0 0 26 24">
             <ellipse cx="13" cy="14" rx="9" ry="8" fill={color} />
             <circle cx="6" cy="5" r="2.6" fill={color} />
             <circle cx="13" cy="3.2" r="2.6" fill={color} />
@@ -214,6 +216,14 @@ const ICONS = {
   waves: "M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4",
   mic: "M5 11a7 7 0 0 0 14 0M12 18v3",
   clock: "M12 7v5l3 2",
+  home: "M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6",
+  chart: "M5 20V12M12 20V5M19 20v-9M3 20h18",
+  sliders: "M4 7h10M18 7h2M4 17h4M12 17h8",
+  play: "M8 5l11 7-11 7z",
+  list: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01",
+  logout: "M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10",
+  trash: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13",
+  users: "M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M21 20v-1a4 4 0 0 0-3-3.9M15.5 3.6a4 4 0 0 1 0 7.8",
   speaker: "M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7",
 } as const;
 
@@ -228,6 +238,8 @@ export function Icon({ name, size = 20, width = 2.4, color = "currentColor" }:
       {name === "chip" && <rect x="6" y="6" width="12" height="12" rx="2.5" />}
       {name === "mic" && <rect x="9" y="3" width="6" height="11" rx="3" />}
       {name === "clock" && <circle cx="12" cy="12" r="9" />}
+      {name === "sliders" && <><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></>}
+      {name === "users" && <circle cx="9.5" cy="7.5" r="4" />}
       <path d={ICONS[name]} />
     </svg>
   );

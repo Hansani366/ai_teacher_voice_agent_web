@@ -46,6 +46,7 @@ export const t = {
   streak: (n: number) => `දින ${n}ක් අඛණ්ඩව ඉගෙන ගත්තා`,
   minutesLeft: (n: number) => `අද ඉතිරි මිනිත්තු ${n}`,
   continue: "දිගටම ඉගෙන ගන්න",
+  continueHint: "නැවැත්වූ තැනින් පටන් ගන්න",
   topics: "මාතෘකා",
   lesson: "පාඩම",
   quiz: "ප්‍රශ්නාවලිය",
@@ -60,7 +61,7 @@ export const t = {
   aiTeacher: "AI ගුරුවරයා",
   start: "අරඹන්න",
   stop: "නවත්වන්න",
-  // Status under the mascot, one for each state in ux/ui_ux.html
+  // Status under the mascot, one for each state in ux/ui_ux_v3.html
   status: {
     idle: "සූදානම් වූ විට මයික් එක ඔබන්න",
     connecting: "සම්බන්ධ වෙමින්…",
@@ -115,6 +116,9 @@ export const t = {
   bestScore: (n: number) => `හොඳම ලකුණ ${n}%`,
   noScore: "තවම ලකුණු නැත",
   practiseAgain: "නැවත පුහුණු වන්න",
+  progressEmpty: "තවම මෙතන කිසිවක් නැත",
+  progressEmptyText: "ඔබේ පළමු පාඩමෙන් පසු ප්‍රගතිය මෙතන පෙන්වයි.",
+  startLesson: "පාඩම අරඹන්න",
 
   // ---------- settings ----------
   changeGrade: "ශ්‍රේණිය වෙනස් කරන්න",
@@ -125,8 +129,9 @@ export const t = {
   deleteTitle: "මගේ දත්ත මකන්න",
   deleteText:
     "මෙයින් ඔබේ නම, ලකුණු සහ ප්‍රගතිය සියල්ල සදහටම මැකේ. එය ආපසු ගත නොහැක.",
+  deleteSure: "ඔබට විශ්වාසද?",
   deleteConfirm: "ඔව්, සියල්ල මකන්න",
-  cancel: "අවලංගු කරන්න",
+  keepData: "නැහැ, තියාගන්න",
   deleted: "ඔබේ දත්ත මකා දැමුවා.",
 
   // ---------- errors from the API (detail codes in backend/routes/student.py) ----------
