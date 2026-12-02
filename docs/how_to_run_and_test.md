@@ -241,7 +241,8 @@ Use an adult tester (ISD-025). Tick each line.
 
 - [ ] Sign up: the "send code" button stays off until the consent box is ticked (TC-002).
 - [ ] Enter `123456`. The home page opens with the name and "minutes left today".
-- [ ] Only topics for the grade show (TC-007).
+- [ ] Only topics for the grade show as stops on the map (TC-007). Aliya stands at stop 1. Later stops say they wait for the one before.
+- [ ] On a phone width the map is tall; on a laptop it is wide.
 - [ ] The page has no side scroll at 360px. Use the phone view of Chrome DevTools (TC-034).
 - [ ] The phone's dark mode changes the colours.
 
@@ -267,6 +268,13 @@ Use an adult tester (ISD-025). Tick each line.
 - [ ] Type one answer in the type box. It is checked like a spoken one (TC-020).
 - [ ] Mumble an answer. The agent asks you to say it again (TC-023).
 - [ ] At the end the score shows (TC-024). The Progress page shows the best score. Below 60% it shows "Practise again" (TC-025).
+- [ ] A first quiz shows "නව ස්ටිකරයක්!" on the score card. The Stickers page shows that sticker as earned.
+
+**Map, coins and treasure**
+
+- [ ] Finish a lesson. On the map the stop has a check and "20 ලැබුණා", the coins chip says 20, and Aliya moves to the next stop.
+- [ ] Finish every stop. The treasure pulses. "නිධානය අරින්න" opens the celebration. The Stickers page then shows the Golden Elephant.
+- [ ] With reduced motion on, nothing falls or spins on the treasure page.
 
 **After the session**
 

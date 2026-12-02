@@ -55,13 +55,73 @@ export const t = {
   navHome: "මුල් පිටුව",
   navProgress: "ප්‍රගතිය",
   navSettings: "සැකසුම්",
+  navStickers: "ස්ටිකර",
+
+  // ---------- home: the learning path map (ux/ui_ux_v4.html) ----------
+  homeSub: "මාවතේ ඇවිදින්න, කාසි එකතු කරන්න, නිධානය සොයා ගන්න.",
+  coins: (n: number) => `කාසි ${n}`,
+  stopsDone: (done: number, total: number) => `නැවතුම් ${done} / ${total}`,
+  mapLabel: "ඉගෙනුම් මාවතේ සිතියම",
+  // The places on the path, in order. More stops than places use them again.
+  places: ["ගම", "කුඹුරු", "තේ කඳු", "දිය ඇල්ල", "වෙරළ"],
+  stopStatus: { done: "ඉවරයි", here: "ඔබ මෙතන", next: "ඉදිරියට" } as Record<string, string>,
+  stopOf: (n: number, place: string) => `නැවතුම ${n} · ${place}`,
+  stopAria: (n: number, place: string, topic: string, status: string, coins: string) =>
+    `නැවතුම ${n}: ${place}, ${topic}. ${status}. කාසි ${coins}`,
+  coinsEarnedShort: (n: number) => `${n} ලැබුණා`,
+  coinsEarned: (n: number) => `කාසි ${n}ක් ලැබුණා`,
+  coinsToEarn: (n: number) => `කාසි +${n}`,
+  continueWalk: "දිගටම යමු",
+  playAgain: "ආයෙත් කරමු",
+  lockedText: (prev: string) => `${prev} ඉවර කළාම ඔබට මෙතනට එන්න පුළුවන්. දිගටම යන්න, ඔබ හොඳින් යනවා!`,
+  treasure: "නිධානය",
+  bigTreasure: "මහා නිධානය",
+  endOfPath: "මාවතේ අවසානය",
+  openMe: "මාව අරින්න!",
+  finishAll: "සියල්ල ඉවර කරන්න",
+  treasureOpened: "ඇරලා ඉවරයි",
+  treasureAria: (status: string) => `මහා නිධානය. ${status}`,
+  coinsOf: (n: number, total: number) => `කාසි ${n} / ${total}`,
+  openTreasure: "නිධානය අරින්න",
+  treasureHint: (n: number, coin: number) =>
+    `නිධානය අරින්න නැවතුම් ${n}ම ඉවර කරන්න. ඉවර කරන හැම නැවතුමකටම කාසි ${coin}ක් ලැබෙනවා.`,
+
+  // ---------- treasure celebration ----------
+  foundTreasure: "ඔබ නිධානය සොයා ගත්තා!",
+  treasureText: (n: number) => `ඔබ මුළු මාවතම ඇවිද මාතෘකා ${n}ම ඉවර කළා. ඒක ඔබේ ඉංග්‍රීසියට ලොකු පියවරක්.`,
+  rewards: "ඔබේ ත්‍යාග",
+  coinsFromEach: (coin: number) => `මාවතේ හැම නැවතුමකින්ම කාසි ${coin} බැගින්`,
+  goldenSticker: "රන් අලියා ස්ටිකරය",
+  goldenStickerText: "මුළු මාවතම ඉවර කළාට විශේෂ ස්ටිකරයක්",
+  backToMap: "සිතියමට ආපසු",
+  goToMap: "සිතියමට යන්න",
+  seeStickers: "මගේ ස්ටිකර බලන්න",
+
+  // ---------- stickers ----------
+  stickersTitle: "මගේ ස්ටිකර",
+  stickersText: "ඉගෙනුම් ඉලක්කයකට ළඟා වෙන හැම වෙලාවකම සතෙකුගේ ස්ටිකරයක් ලැබෙනවා. ඉක්මන් වෙන්න ඕනෑ නැහැ, ඒවා ඔබ ළඟම තියෙනවා.",
+  collected: "එකතු කළා",
+  stickerCollection: "ස්ටිකර එකතුව",
+  stickersCount: (n: number, total: number) => `ස්ටිකර ${total}න් ${n}ක් එකතු කළා`,
+  earned: "ලැබුණා",
+  notYet: "තවම නැහැ",
+  newSticker: "නව ස්ටිකරයක්!",
+  // name: the sticker; goal: how to earn it; got: the line when it is earned
+  stickers: {
+    first_steps: { name: "පළමු පියවර", goal: "ඔබේ පළමු පාඩම ඉවර කරන්න.", got: "ඔබේ පළමු පාඩම ඉවරයි." },
+    sharp_eye: { name: "තියුණු ඇස", goal: "ප්‍රශ්නාවලියක හැම පිළිතුරක්ම හරියට දෙන්න.", got: "ප්‍රශ්නාවලියේ හැම පිළිතුරක්ම හරි." },
+    keep_going: { name: "දිගටම යමු", goal: "මාතෘකාවක් ආයෙත් පුහුණු වෙන්න.", got: "ඔබ මාතෘකාවක් ආයෙත් පුහුණු වුණා." },
+    quiz_explorer: { name: "ප්‍රශ්න ගවේෂකයා", goal: "ඔබේ පළමු ප්‍රශ්නාවලිය ඉවර කරන්න.", got: "ඔබේ පළමු ප්‍රශ්නාවලිය ඉවරයි." },
+    new_place: { name: "අලුත් තැනක්", goal: "මාවතේ අලුත් නැවතුමකට යන්න.", got: "ඔබ මාවතේ අලුත් නැවතුමකට ආවා." },
+    golden: { name: "රන් අලියා", goal: "මුළු මාවතම ඇවිද නිධානය අරින්න.", got: "ඔබ නිධානය ඇරියා." },
+  } as Record<string, { name: string; goal: string; got: string }>,
 
   // ---------- lesson and quiz ----------
   subject: "ඉංග්‍රීසි ව්‍යාකරණ",
   aiTeacher: "AI ගුරුවරයා",
   start: "අරඹන්න",
   stop: "නවත්වන්න",
-  // Status under the mascot, one for each state in ux/ui_ux_v3.html
+  // Status under the mascot, one for each state in ux/ui_ux_v4.html
   status: {
     idle: "සූදානම් වූ විට මයික් එක ඔබන්න",
     connecting: "සම්බන්ධ වෙමින්…",
@@ -110,6 +170,8 @@ export const t = {
 
   // ---------- progress ----------
   progressTitle: "මගේ ප්‍රගතිය",
+  finished: "ඉවරයි",
+  youAreHere: "ඔබ මෙතන",
   lessonDone: "පාඩම අවසන්",
   inProgress: "අතරමග",
   notStarted: "තවම පටන් ගෙන නැත",
@@ -117,7 +179,7 @@ export const t = {
   noScore: "තවම ලකුණු නැත",
   practiseAgain: "නැවත පුහුණු වන්න",
   progressEmpty: "තවම මෙතන කිසිවක් නැත",
-  progressEmptyText: "ඔබේ පළමු පාඩමෙන් පසු ප්‍රගතිය මෙතන පෙන්වයි.",
+  progressEmptyText: "ඔබේ පළමු පාඩමෙන් පසු ලකුණු මෙතන පෙන්වයි.",
   startLesson: "පාඩම අරඹන්න",
 
   // ---------- settings ----------
@@ -133,6 +195,17 @@ export const t = {
   deleteConfirm: "ඔව්, සියල්ල මකන්න",
   keepData: "නැහැ, තියාගන්න",
   deleted: "ඔබේ දත්ත මකා දැමුවා.",
+  aboutApp: "මෙම යෙදුම ගැන",
+
+  // ---------- about ----------
+  backToSettings: "සැකසුම් වෙත ආපසු",
+  aboutTitle: "ඉංග්‍රීසි ව්‍යාකරණ ගැන",
+  aboutText: "ඉංග්‍රීසි ව්‍යාකරණ සිංහලෙන්, පියවරෙන් පියවර පුහුණු වෙන්න උදව් කරන AI ගුරුවරයෙක්.",
+  // ISD-004
+  aliyaIsAi: "අලියා AI සහායකයෙක්, සැබෑ පුද්ගලයෙක් නොවේ.",
+  partners: "හවුල්කරුවන්",
+  poweredBy: "සහාය",
+  developedBy: "නිර්මාණය",
 
   // ---------- errors from the API (detail codes in backend/routes/student.py) ----------
   errors: {
