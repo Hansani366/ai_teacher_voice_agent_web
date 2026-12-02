@@ -196,6 +196,9 @@ export const t = {
   keepData: "නැහැ, තියාගන්න",
   deleted: "ඔබේ දත්ත මකා දැමුවා.",
   aboutApp: "මෙම යෙදුම ගැන",
+  theme: "පෙනුම",
+  themeHint: "මේ උපාංගයේ සියලු ගිණුම් සඳහා.",
+  themes: { auto: "උපාංගය අනුව", light: "එළිය", dark: "අඳුරු" } as Record<string, string>,
 
   // ---------- about ----------
   backToSettings: "සැකසුම් වෙත ආපසු",

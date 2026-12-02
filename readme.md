@@ -24,7 +24,7 @@ agent in the browser on a phone or a laptop. The voice runs on LiveKit.
 | Progress | Topics done and the best score. "Practise again" below 60%. The stickers collected. |
 | Stickers | Six animal stickers for learning goals, such as the first lesson or a full quiz score. A new sticker also shows on the score card. |
 | Treasure | A celebration when the whole path is done. It gives the Golden Elephant sticker. |
-| Settings | Change the grade. About this app. Log out. Delete my data. |
+| Settings | Change the grade. Light, dark or follow the device. About this app. Log out. Delete my data. |
 
 All UI text is Sinhala and sits in one file: `web/src/text.ts` (NFR-003).
 

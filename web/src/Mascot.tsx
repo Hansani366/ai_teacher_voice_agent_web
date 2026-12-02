@@ -267,6 +267,9 @@ const ICONS = {
   trash: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13",
   users: "M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M21 20v-1a4 4 0 0 0-3-3.9M15.5 3.6a4 4 0 0 1 0 7.8",
   speaker: "M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7",
+  device: "M11 18h2",
+  sun: "M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4",
+  moon: "M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z",
 } as const;
 
 export type IconName = keyof typeof ICONS;
@@ -282,6 +285,8 @@ export function Icon({ name, size = 20, width = 2.4, color = "currentColor" }:
       {name === "clock" && <circle cx="12" cy="12" r="9" />}
       {name === "sliders" && <><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></>}
       {name === "users" && <circle cx="9.5" cy="7.5" r="4" />}
+      {name === "device" && <rect x="7" y="3" width="10" height="18" rx="2.5" />}
+      {name === "sun" && <circle cx="12" cy="12" r="4" />}
       <path d={ICONS[name]} />
     </svg>
   );

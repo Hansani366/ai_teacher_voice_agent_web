@@ -18,6 +18,7 @@ import { Feet, Icon, Mascot, type IconName } from "../Mascot";
 import { PathMap } from "../PathMap";
 import { go } from "../router";
 import { errorText, t } from "../text";
+import { setThemeChoice, themeChoice, type ThemeChoice } from "../theme";
 
 /** Load data for the current student. A 401 sends the student back to log in. */
 function useData<T>(load: () => Promise<T>, deps: unknown[] = []) {
@@ -448,6 +449,7 @@ export function Settings() {
   const [error, setError] = useState("");
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [theme, setTheme] = useState<ThemeChoice>(themeChoice);
   const shownGrade = grade ?? me.data?.grade ?? 6;
 
   const saveGrade = async () => {
@@ -504,6 +506,21 @@ export function Settings() {
               {message && <span className="ok fade" role="status"><Icon name="check" />{message}</span>}
             </div>
           </section>
+
+          {/* Light or dark for this device; "auto" follows the phone (theme.ts) */}
+          <fieldset className="card stack theme-card">
+            <legend className="card-title">{t.theme}</legend>
+            <div className="theme-options">
+              {([["auto", "device"], ["light", "sun"], ["dark", "moon"]] as [ThemeChoice, IconName][]).map(([key, icon]) => (
+                <label key={key} className="theme-option">
+                  <input type="radio" name="theme" value={key} className="visually-hidden" checked={theme === key}
+                         onChange={() => { setTheme(key); setThemeChoice(key); }} />
+                  <span><Icon name={icon} size={22} />{t.themes[key]}</span>
+                </label>
+              ))}
+            </div>
+            <p className="muted small theme-hint">{t.themeHint}</p>
+          </fieldset>
 
           <a href="#/about" className="card link-card">
             <span className="link-card-label"><Mascot look="logo" size={44} />{t.aboutApp}</span>

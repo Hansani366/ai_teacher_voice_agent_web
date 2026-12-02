@@ -245,6 +245,7 @@ Use an adult tester (ISD-025). Tick each line.
 - [ ] On a phone width the map is tall; on a laptop it is wide.
 - [ ] The page has no side scroll at 360px. Use the phone view of Chrome DevTools (TC-034).
 - [ ] The phone's dark mode changes the colours.
+- [ ] Settings → පෙනුම: "අඳුරු" makes the app dark and "එළිය" makes it light, whatever the phone setting. Reload: the choice stays. "උපාංගය අනුව" follows the phone again.
 
 **Lesson**
 
