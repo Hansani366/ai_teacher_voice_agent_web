@@ -71,7 +71,7 @@ You need Python 3.11 and [uv](https://docs.astral.sh/uv/) and Node.js 24. Copy `
 cd backend
 uv sync
 DATABASE_URL=sqlite:///./dev.db uv run python -m ai_teacher_api
-uv run pytest -q                                   # 10 tests on SQLite
+uv run pytest -q                                   # 11 tests on SQLite
 
 # 2. Agent. Put the Vertex AI key at the repo root as vertex_ai_service_account_key.json.
 cd agent

@@ -16,7 +16,7 @@ One repo, three parts: `agent/` (LiveKit Agents worker, Python), `backend/` (Fas
 # backend/ (API on :8000)
 uv sync
 DATABASE_URL=sqlite:///./dev.db uv run python -m ai_teacher_api
-uv run pytest -q                                   # 10 tests on SQLite (tests/conftest.py)
+uv run pytest -q                                   # 11 tests on SQLite (tests/conftest.py)
 uv run pytest -q tests/test_api.py::test_delete_me # one test
 
 # agent/
