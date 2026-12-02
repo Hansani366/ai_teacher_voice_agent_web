@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 
 import { ApiError, api, loadProfiles, saveProfiles, setCurrentProfile } from "../api";
+import { Mascot } from "../Mascot";
 import { go } from "../router";
 import { errorText, t } from "../text";
 
@@ -27,14 +28,15 @@ function useSubmit() {
 
 export function Welcome() {
   return (
-    <main className="page center">
-      <div className="logo" aria-hidden="true">🎙️</div>
+    <main className="page center welcome">
+      {/* Aliya waves hello */}
+      <Mascot look="connecting" size={180} />
       <h1>{t.appName}</h1>
       <p className="lead">{t.tagline}</p>
       <p className="notice">{t.aiNotice}</p>
       <div className="stack">
-        <button className="btn primary big" onClick={() => go("signup")}>{t.signup}</button>
-        <button className="btn big" onClick={() => go("login")}>{t.login}</button>
+        <button className="btn primary big btn-press" onClick={() => go("signup")}>{t.signup}</button>
+        <button className="btn big btn-press" onClick={() => go("login")}>{t.login}</button>
       </div>
     </main>
   );

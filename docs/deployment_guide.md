@@ -156,7 +156,7 @@ Use an adult tester. Use a test server with `OTP_TEST_CODE` set and `REQUIRE_TEA
    ```bash
    docker compose logs api | grep OTP
    ```
-4. On the home page tap "පාඩම" (lesson) for the articles topic. Then tap Start. Allow the microphone.
+4. On the home page tap "පාඩම" (lesson) for the articles topic. Then tap the round mic button. Allow the microphone.
 5. Check the first turn. The agent greets the student and says that it is an AI (ISD-004).
 6. Check that each English example shows on the screen in large text.
 7. Stay silent. After 20 seconds the agent asks if you are there. After 40 more seconds the session ends.

@@ -247,11 +247,12 @@ Use an adult tester (ISD-025). Tick each line.
 
 **Lesson**
 
-- [ ] Tap "පාඩම" and then Start. Allow the microphone. It connects within 5 seconds (TC-037).
+- [ ] Tap "පාඩම" and then the round mic button. Allow the microphone. It connects within 5 seconds (TC-037).
 - [ ] The first turn greets the student by name and says the teacher is an AI (ISD-004).
 - [ ] Each English example shows in large text while the agent speaks it (TC-009).
-- [ ] The state shows "listening" or "speaking".
-- [ ] What you say shows under "ගුරුවරයාට ඇසුණේ" (TC-018).
+- [ ] The elephant and the text under it change with the agent: "අහගෙන ඉන්නවා…" (listening), "හිතනවා…" (thinking), "කතා කරනවා…" (speaking).
+- [ ] With reduced motion on (in the phone or OS settings), the elephant only fades. Nothing bounces.
+- [ ] What you say shows after "ඔබ කිව්වේ:" (TC-018).
 - [ ] Say "ආයෙ කියන්න" and then "slower". The agent repeats and then speaks more slowly (TC-011).
 - [ ] Talk while the agent speaks. It stops within 1 second (TC-012).
 - [ ] Ask about a cricket match. The agent goes back to grammar politely (TC-016).
@@ -261,7 +262,8 @@ Use an adult tester (ISD-025). Tick each line.
 **Quiz**
 
 - [ ] Tap "ප්‍රශ්නාවලිය". Each question is read aloud and shown as text (TC-019).
-- [ ] Give a wrong answer. You get a hint and a second try. Then the correct answer and a Sinhala explanation (TC-021).
+- [ ] Give a wrong answer. You get a hint and a second try: the yellow card shows the hint. Then the blue card shows the correct answer and a Sinhala explanation (TC-021).
+- [ ] A right answer shows the green card, and the elephant hops once. One footprint fills for each question.
 - [ ] Type one answer in the type box. It is checked like a spoken one (TC-020).
 - [ ] Mumble an answer. The agent asks you to say it again (TC-023).
 - [ ] At the end the score shows (TC-024). The Progress page shows the best score. Below 60% it shows "Practise again" (TC-025).
