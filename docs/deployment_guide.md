@@ -83,7 +83,7 @@ To check the containers on the server:
 ```bash
 docker compose --env-file .env --env-file release.env ps    # all four are "healthy"
 docker compose logs -f agent      # look for "registered worker" and no errors
-docker compose logs api           # look for "Loaded 2 lesson files"
+docker compose logs api           # look for "Loaded 10 lesson files"
 ```
 
 `release.env` holds the image names and the tag of the live release. Always pass it with `up` and `pull`. Without it Compose looks for local images and tries to build them. `logs` and `ps` and `exec` work without it.

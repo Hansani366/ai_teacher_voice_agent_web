@@ -71,7 +71,7 @@ You need Python 3.11 and [uv](https://docs.astral.sh/uv/) and Node.js 24. Copy `
 cd backend
 uv sync
 DATABASE_URL=sqlite:///./dev.db uv run python -m ai_teacher_api
-uv run pytest -q                                   # 12 tests on SQLite
+uv run pytest -q                                   # 13 tests on SQLite
 
 # 2. Agent. Put the Vertex AI key at the repo root as vertex_ai_service_account_key.json.
 cd agent
@@ -155,7 +155,7 @@ ISD-003 and ISD-006 and ISD-009 and ISD-020 and ISD-023 are rules in the system 
 - [ ] **SMS gateway.** `SMS_PROVIDER=console` writes the OTP to the log. Add the real gateway in `backend/src/ai_teacher_api/sms.py` (SRS Appendix F). Test it only with written permission from Hutch.
 - [ ] **Sinhala scripts.** The lines marked `TODO(si-script)` in `prompts.py` give only the meaning. Rewrite them with Gemini (not Claude). Then the English teacher checks them.
 - [ ] **Sinhala UI text.** A Sinhala speaker checks `web/src/text.ts` (`TODO(si-ui)`). Hutch confirms the consent text and the privacy notice (`TODO(hutch)`).
-- [ ] **Lessons.** There are 2 sample topics with Sinhala drafts and `reviewed_by_teacher: false`. Add 8 more to reach the 10 topics in SRS 3.9.4. The English teacher checks all 10 and sets `reviewed_by_teacher: true`.
+- [ ] **Lessons.** All 10 topics of SRS 3.9.4 are in `backend/lessons/`. Their Sinhala text is a draft written with Claude (see `draft_note` in each file). Rewrite it with Gemini. Then the English teacher checks all 10 and sets `reviewed_by_teacher: true`.
 - [ ] **Cost per minute.** Fill in `COST_PER_MINUTE_LIVE` and `COST_PER_MINUTE_PIPELINE` from the week 24 usage records.
 - [ ] **Database migrations.** The API creates the tables with `create_all`. Add Alembic before the first change to a table.
 - [ ] **AI service settings.** Check that each AI service keeps no audio and does not train on it (ISD-014). Set a spend limit (ISD-013).

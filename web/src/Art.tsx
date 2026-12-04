@@ -52,9 +52,11 @@ export function Chest({ width, open = false }: { width: number; open?: boolean }
   );
 }
 
-/** The five places of the path: village, paddy fields, tea hills, waterfall, beach.
- *  A path with more than five stops uses them again in the same order. */
-export const PLACE_COUNT = 5;
+/** The places of the path: village, paddy fields, tea hills, waterfall, beach,
+ *  temple, tank (wewa), forest. The first five are the design's. The last three
+ *  let a grade with eight topics (grade 7) have a new place at every stop.
+ *  A longer path uses them again in the same order. */
+export const PLACE_COUNT = 8;
 
 export function PlaceIcon({ place, size, style }: { place: number; size: number; style?: CSSProperties }) {
   let art;
@@ -94,11 +96,41 @@ export function PlaceIcon({ place, size, style }: { place: number; size: number;
         </>
       );
       break;
-    default:
+    case 4:
       art = (
         <>
           <circle cx="34" cy="14" r="7" fill="var(--sun)" />
           <path d="M4 28 q5 -4 10 0 t10 0 t10 0 t10 0 M4 36 q5 -4 10 0 t10 0 t10 0 t10 0" fill="none" stroke="var(--sky)" strokeWidth="3" strokeLinecap="round" />
+        </>
+      );
+      break;
+    case 5:
+      // Temple: a white dagoba with a gold spire
+      art = (
+        <>
+          <rect x="8" y="36" width="32" height="5" rx="1.5" fill="var(--ele)" />
+          <path d="M11 36 C11 20 37 20 37 36 Z" fill="#FFFDF7" stroke="var(--ele-dark)" strokeWidth="2" />
+          <rect x="20" y="17" width="8" height="5" rx="1" fill="var(--sun)" />
+          <path d="M24 4 L27 17 H21 Z" fill="var(--sun)" />
+        </>
+      );
+      break;
+    case 6:
+      // Tank (wewa): still water with a lotus and the green bund behind it
+      art = (
+        <>
+          <path d="M2 22 C14 14 34 14 46 22 V26 H2 Z" fill="var(--leaf)" />
+          <ellipse cx="24" cy="34" rx="21" ry="9" fill="var(--sky)" />
+          <path d="M24 26 C20 30 21 34 24 35 C27 34 28 30 24 26 Z M18 31 C17 34 20 36 24 35 C21 34 19 32 18 31 Z M30 31 C31 34 28 36 24 35 C27 34 29 32 30 31 Z" fill="var(--coral)" />
+        </>
+      );
+      break;
+    default:
+      // Forest: three trees
+      art = (
+        <>
+          <path d="M12 6 L22 26 H2 Z M36 4 L47 26 H25 Z M24 14 L34 34 H14 Z" fill="var(--leaf)" />
+          <path d="M12 26 V36 M36 26 V36 M24 34 V42" stroke="var(--ink)" strokeWidth="3" strokeLinecap="round" opacity=".75" />
         </>
       );
   }

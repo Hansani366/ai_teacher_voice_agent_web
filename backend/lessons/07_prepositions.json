@@ -1,0 +1,60 @@
+{
+  "id": "prepositions",
+  "order": 7,
+  "title_en": "Prepositions of time and place",
+  "title_si": "කාලය සහ ස්ථානය: in, on, at",
+  "grade_from": 6,
+  "grade_to": 9,
+  "is_published": true,
+  "reviewed_by_teacher": false,
+  "draft_note": "The Sinhala text is a Claude draft. Rewrite it with Gemini (team rule: voice_ai_agent_best_practices.md section 7). Then the English teacher checks the whole topic and sets reviewed_by_teacher to true (ISD-005).",
+  "items": [
+    {"type": "explanation", "text_si": "In, on, at වගේ වචන කාලය සහ ස්ථානය කියන්න භාවිතා කරනවා."},
+    {"type": "explanation", "text_si": "කාලය කියනකොට මාස සහ අවුරුදු එක්ක in. දවස් සහ දින එක්ක on. පැය එක්ක at."},
+    {"type": "example", "text_en": "My birthday is in May.", "text_si": "මගේ උපන්දිනය මැයි මාසේ."},
+    {"type": "example", "text_en": "We have a test on Monday.", "text_si": "අපිට සඳුදා පරීක්ෂණයක් තියෙනවා."},
+    {"type": "example", "text_en": "School starts at eight o'clock.", "text_si": "ඉස්කෝලේ පටන් ගන්නේ අටට."},
+    {"type": "explanation", "text_si": "ස්ථානය කියනකොට ඇතුළේ තියෙන දේකට in. උඩ තියෙන දේකට on. එක තැනකට at."},
+    {"type": "example", "text_en": "The pen is in the box.", "text_si": "පෑන පෙට්ටිය ඇතුළේ."},
+    {"type": "example", "text_en": "The cat is on the chair.", "text_si": "පූසා පුටුව උඩ."},
+    {"type": "example", "text_en": "I will meet you at the bus stop.", "text_si": "මම ඔයාව බස් නැවතුමේදී හම්බ වෙන්නම්."}
+  ],
+  "quiz": [
+    {
+      "question": "Fill the gap with in, on or at: The film starts ___ seven o'clock.",
+      "accepted_answers": ["at", "the film starts at seven o'clock"],
+      "explanation_si": "පැය එක්ක at.",
+      "hint_si": "මෙතන කියන්නේ මාසයක්ද, දවසක්ද, පැයක්ද?"
+    },
+    {
+      "question": "Fill the gap with in, on or at: I was born ___ 2014.",
+      "accepted_answers": ["in", "i was born in 2014"],
+      "explanation_si": "අවුරුද්දක් එක්ක in.",
+      "hint_si": "2014 කියන්නේ මාසයක්ද, දවසක්ද, අවුරුද්දක්ද?"
+    },
+    {
+      "question": "Fill the gap with in, on or at: We go to the temple ___ Poya day.",
+      "accepted_answers": ["on", "we go to the temple on poya day"],
+      "explanation_si": "දවසක් එක්ක on.",
+      "hint_si": "පෝය කියන්නේ දවසක්ද පැයක්ද?"
+    },
+    {
+      "question": "Fill the gap with in, on or at: The milk is ___ the fridge.",
+      "accepted_answers": ["in", "the milk is in the fridge"],
+      "explanation_si": "කිරි තියෙන්නේ ශීතකරණය ඇතුළේ. ඇතුළේ තියෙන දේකට in.",
+      "hint_si": "කිරි තියෙන්නේ ශීතකරණය ඇතුළේද උඩද?"
+    },
+    {
+      "question": "Fill the gap with in, on or at: Your book is ___ the table.",
+      "accepted_answers": ["on", "your book is on the table"],
+      "explanation_si": "පොත තියෙන්නේ මේසය උඩ. උඩ තියෙන දේකට on.",
+      "hint_si": "පොත තියෙන්නේ මේසය ඇතුළේද උඩද?"
+    },
+    {
+      "question": "Fill the gap with in, on or at: Wait for me ___ the gate.",
+      "accepted_answers": ["at", "wait for me at the gate"],
+      "explanation_si": "ගේට්ටුව කියන්නේ එක තැනක්. එක තැනකට at.",
+      "hint_si": "ගේට්ටුව ඇතුළේ හෝ උඩ ඉන්න පුළුවන්ද?"
+    }
+  ]
+}

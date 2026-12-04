@@ -1,0 +1,60 @@
+{
+  "id": "past-simple",
+  "order": 5,
+  "title_en": "Past simple tense",
+  "title_si": "සරල අතීත කාලය",
+  "grade_from": 7,
+  "grade_to": 9,
+  "is_published": true,
+  "reviewed_by_teacher": false,
+  "draft_note": "The Sinhala text is a Claude draft. Rewrite it with Gemini (team rule: voice_ai_agent_best_practices.md section 7). Then the English teacher checks the whole topic and sets reviewed_by_teacher to true (ISD-005).",
+  "items": [
+    {"type": "explanation", "text_si": "Past simple කාලය භාවිතා කරන්නේ ඉවර වෙච්ච දේවල් ගැන කියන්න. ඊයේ, ගිය සතියේ වගේ වචන එක්ක ඒක එනවා."},
+    {"type": "explanation", "text_si": "ගොඩක් ක්‍රියාපදවලට ed එකතු කරනවා. Play වෙනවා played."},
+    {"type": "example", "text_en": "I played cricket yesterday.", "text_si": "මම ඊයේ ක්‍රිකට් ගැහුවා."},
+    {"type": "example", "text_en": "We visited our grandparents last week.", "text_si": "අපි ගිය සතියේ ආච්චිලා සීයලා බලන්න ගියා."},
+    {"type": "example", "text_en": "The train arrived late.", "text_si": "කෝච්චිය පරක්කු වෙලා ආවා."},
+    {"type": "explanation", "text_si": "සමහර ක්‍රියාපද වෙනස් විදිහට වෙනස් වෙනවා. Go වෙනවා went. Eat වෙනවා ate. මේවා කටපාඩම් කරන්න ඕනේ."},
+    {"type": "example", "text_en": "She went to Galle on Sunday.", "text_si": "ඇය ඉරිදා ගාල්ලට ගියා."},
+    {"type": "example", "text_en": "He ate rice and curry for lunch.", "text_si": "එයා දවල්ට බත් කෑවා."},
+    {"type": "example", "text_en": "I saw a peacock in the forest.", "text_si": "මම කැලේ මොනරෙක් දැක්කා."}
+  ],
+  "quiz": [
+    {
+      "question": "Put walk in the past: Yesterday I ___ to school.",
+      "accepted_answers": ["walked", "yesterday i walked to school"],
+      "explanation_si": "Walk එකට ed එකතු කරලා walked.",
+      "hint_si": "ගොඩක් ක්‍රියාපදවලට අතීතයේදී එකතු වෙන අකුරු මොනවද?"
+    },
+    {
+      "question": "Put go in the past: Last week we ___ to the beach.",
+      "accepted_answers": ["went", "last week we went to the beach"],
+      "explanation_si": "Go කියන්නේ වෙනස් විදිහට වෙනස් වෙන ක්‍රියාපදයක්. ඒකේ අතීතය went.",
+      "hint_si": "Go එකට ed එකතු වෙන්නේ නැහැ."
+    },
+    {
+      "question": "Put eat in the past: She ___ an apple this morning.",
+      "accepted_answers": ["ate", "she ate an apple this morning"],
+      "explanation_si": "Eat එකේ අතීතය ate. ඒක කටපාඩම් කරන්න ඕනේ.",
+      "hint_si": "Eat එකටත් ed එකතු වෙන්නේ නැහැ."
+    },
+    {
+      "question": "Put watch in the past: They ___ a film last night.",
+      "accepted_answers": ["watched", "they watched a film last night"],
+      "explanation_si": "Watch එකට ed එකතු කරලා watched.",
+      "hint_si": "Last night කියන්නේ ඉවර වෙච්ච වෙලාවක්."
+    },
+    {
+      "question": "Put see in the past: I ___ an elephant at Yala.",
+      "accepted_answers": ["saw", "i saw an elephant at yala"],
+      "explanation_si": "See එකේ අතීතය saw.",
+      "hint_si": "See එක වෙනස් විදිහට වෙනස් වෙන ක්‍රියාපදයක්."
+    },
+    {
+      "question": "Put study in the past: Nimal ___ for the test yesterday.",
+      "accepted_answers": ["studied", "nimal studied for the test yesterday"],
+      "explanation_si": "Study එකේ අන්තිම y අකුර i වෙලා ed එකතු වෙනවා. ඒ නිසා studied.",
+      "hint_si": "Study එකේ අන්තිම y අකුරට මොකද වෙන්නේ?"
+    }
+  ]
+}

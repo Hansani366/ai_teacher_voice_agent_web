@@ -1,0 +1,60 @@
+{
+  "id": "modal-verbs",
+  "order": 10,
+  "title_en": "Modal verbs (can, must, should)",
+  "title_si": "Can, must සහ should",
+  "grade_from": 9,
+  "grade_to": 11,
+  "is_published": true,
+  "reviewed_by_teacher": false,
+  "draft_note": "The Sinhala text is a Claude draft. Rewrite it with Gemini (team rule: voice_ai_agent_best_practices.md section 7). Then the English teacher checks the whole topic and sets reviewed_by_teacher to true (ISD-005).",
+  "items": [
+    {"type": "explanation", "text_si": "Can, must, should වගේ modal verbs ක්‍රියාපදයකට කලින් එනවා. ඒවාට පස්සේ ක්‍රියාපදය වෙනස් වෙන්නේ නැහැ."},
+    {"type": "explanation", "text_si": "පුළුවන්කමක් හෝ අවසරයක් කියන්න can. බැරි දේකට cannot."},
+    {"type": "example", "text_en": "I can swim.", "text_si": "මට පීනන්න පුළුවන්."},
+    {"type": "example", "text_en": "Can I use your pen?", "text_si": "මට ඔයාගේ පෑන පාවිච්චි කරන්න පුළුවන්ද?"},
+    {"type": "example", "text_en": "Birds can fly but fish cannot fly.", "text_si": "කුරුල්ලන්ට පියාඹන්න පුළුවන්. හැබැයි මාළුවන්ට පියාඹන්න බැහැ."},
+    {"type": "explanation", "text_si": "අනිවාර්යයෙන් කරන්න ඕනේ දේකට must. කරන්න තහනම් දේකට must not. හොඳ උපදෙසකට should."},
+    {"type": "example", "text_en": "You must wear a helmet on a motorbike.", "text_si": "යතුරුපැදියක යනකොට හිස්වැස්මක් අනිවාර්යයෙන්ම දාන්න ඕනේ."},
+    {"type": "example", "text_en": "Students must not run in the corridor.", "text_si": "ශිෂ්‍යයන්ට ආලින්දයේ දුවන්න තහනම්."},
+    {"type": "example", "text_en": "You should drink more water.", "text_si": "ඔයා තව වතුර බොන එක හොඳයි."}
+  ],
+  "quiz": [
+    {
+      "question": "Fill the gap with can or must: A cat ___ climb a tree.",
+      "accepted_answers": ["can", "a cat can climb a tree"],
+      "explanation_si": "පූසාට ගහට නගින්න පුළුවන්. පුළුවන්කමක් කියනකොට can.",
+      "hint_si": "මේ වාක්‍යයෙන් කියන්නේ පුළුවන්කමක්ද නීතියක්ද?"
+    },
+    {
+      "question": "Fill the gap with must or should: You ___ stop at a red light.",
+      "accepted_answers": ["must", "you must stop at a red light"],
+      "explanation_si": "රතු එළියේදී නවත්තන එක නීතියක්. අනිවාර්ය දේකට must.",
+      "hint_si": "මේක උපදෙසක්ද නීතියක්ද?"
+    },
+    {
+      "question": "Fill the gap with should or must: You look tired. You ___ go to bed early.",
+      "accepted_answers": ["should", "you should go to bed early"],
+      "explanation_si": "මේක හොඳ උපදෙසක්. ඒ නිසා should.",
+      "hint_si": "මේක නීතියක්ද උපදෙසක්ද?"
+    },
+    {
+      "question": "Fill the gap with the verb go: She can ___ to the shop alone.",
+      "accepted_answers": ["go", "she can go to the shop alone"],
+      "explanation_si": "Can එකට පස්සේ ක්‍රියාපදය වෙනස් වෙන්නේ නැහැ. ඒ නිසා goes නෙවෙයි go.",
+      "hint_si": "Can එකට පස්සේ ක්‍රියාපදයට s එකතු වෙනවද?"
+    },
+    {
+      "question": "Fill the gap with can or cannot: A baby ___ drive a car.",
+      "accepted_answers": ["cannot", "a baby cannot drive a car"],
+      "explanation_si": "බබෙක්ට කාර් එකක් පදවන්න බැහැ. ඒ නිසා cannot.",
+      "hint_si": "බබෙක්ට කාර් එකක් පදවන්න පුළුවන්ද?"
+    },
+    {
+      "question": "Fill the gap with must not or should: You ___ touch fire. It is dangerous.",
+      "accepted_answers": ["must not", "you must not touch fire"],
+      "explanation_si": "ගින්දර අල්ලන එක භයානකයි. කරන්න තහනම් දේකට must not.",
+      "hint_si": "මේ වැඩේ කරන්න හොඳද තහනම්ද?"
+    }
+  ]
+}

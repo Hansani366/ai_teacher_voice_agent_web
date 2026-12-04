@@ -1,0 +1,60 @@
+{
+  "id": "adjectives",
+  "order": 8,
+  "title_en": "Adjectives and comparison",
+  "title_si": "විශේෂණ පද සහ සැසඳීම",
+  "grade_from": 7,
+  "grade_to": 9,
+  "is_published": true,
+  "reviewed_by_teacher": false,
+  "draft_note": "The Sinhala text is a Claude draft. Rewrite it with Gemini (team rule: voice_ai_agent_best_practices.md section 7). Then the English teacher checks the whole topic and sets reviewed_by_teacher to true (ISD-005).",
+  "items": [
+    {"type": "explanation", "text_si": "Adjective එකක් කියන්නේ නාම පදයක් ගැන විස්තර කරන වචනයක්. Big, small, happy වගේ."},
+    {"type": "example", "text_en": "This is a big house.", "text_si": "මේක ලොකු ගෙයක්."},
+    {"type": "explanation", "text_si": "දෙකක් සසඳනකොට කෙටි adjective එකට er එකතු කරලා than භාවිතා කරනවා. Tall වෙනවා taller than."},
+    {"type": "example", "text_en": "An elephant is bigger than a horse.", "text_si": "අලියෙක් අශ්වයෙකුට වඩා ලොකුයි."},
+    {"type": "example", "text_en": "Nimal is taller than Kamal.", "text_si": "නිමල් කමල්ට වඩා උසයි."},
+    {"type": "example", "text_en": "This book is more interesting than that book.", "text_si": "මේ පොත අර පොතට වඩා රසවත්."},
+    {"type": "explanation", "text_si": "සියල්ලටම වඩා කියනකොට the සහ est භාවිතා කරනවා. Tall වෙනවා the tallest. දිග වචනවලට more සහ the most භාවිතා කරනවා."},
+    {"type": "example", "text_en": "Pidurutalagala is the highest mountain in Sri Lanka.", "text_si": "පිදුරුතලාගල ලංකාවේ උසම කන්ද."},
+    {"type": "example", "text_en": "She is the most careful student in the class.", "text_si": "ඇය පන්තියේ වැඩියෙන්ම පරිස්සම් ශිෂ්‍යාව."}
+  ],
+  "quiz": [
+    {
+      "question": "Fill the gap with the right form of fast: A car is ___ than a bicycle.",
+      "accepted_answers": ["faster", "a car is faster than a bicycle"],
+      "explanation_si": "දෙකක් සසඳනවා. ඒ නිසා fast එකට er එකතු වෙලා faster.",
+      "hint_si": "Than තියෙනකොට adjective එකට එකතු වෙන්නේ මොකක්ද?"
+    },
+    {
+      "question": "Fill the gap with the right form of tall: My father is the ___ person in our family.",
+      "accepted_answers": ["tallest", "my father is the tallest person in our family"],
+      "explanation_si": "පවුලේ හැමෝටම වඩා උසයි. ඒ නිසා the tallest.",
+      "hint_si": "The එක්ක සියල්ලටම වඩා කියනකොට එකතු වෙන්නේ මොකක්ද?"
+    },
+    {
+      "question": "Fill the gap with the right form of big: An elephant is ___ than a dog.",
+      "accepted_answers": ["bigger", "an elephant is bigger than a dog"],
+      "explanation_si": "Big එකේ අන්තිම g අකුර දෙපාරක් ලියලා er එකතු කරනවා. ඒ නිසා bigger.",
+      "hint_si": "Big එකේ අන්තිම අකුර ගැන හිතන්න."
+    },
+    {
+      "question": "Fill the gap with more or most: This story is ___ interesting than the last one.",
+      "accepted_answers": ["more", "this story is more interesting than the last one"],
+      "explanation_si": "දෙකක් සසඳනවා. Interesting කියන්නේ දිග වචනයක්. ඒ නිසා more.",
+      "hint_si": "Than තියෙනකොට more ද most ද?"
+    },
+    {
+      "question": "Fill the gap with the right form of happy: Today I am ___ than yesterday.",
+      "accepted_answers": ["happier", "today i am happier than yesterday"],
+      "explanation_si": "Happy එකේ අන්තිම y අකුර i වෙලා er එකතු වෙනවා. ඒ නිසා happier.",
+      "hint_si": "Happy එකේ අන්තිම y අකුරට මොකද වෙන්නේ?"
+    },
+    {
+      "question": "Fill the gap with the right form of good: This is the ___ day of my life.",
+      "accepted_answers": ["best", "this is the best day of my life"],
+      "explanation_si": "Good එකේ සියල්ලටම වඩා කියන වචනය best. ඒක කටපාඩම් කරන්න ඕනේ.",
+      "hint_si": "Good, better, ඊළඟට මොකක්ද?"
+    }
+  ]
+}

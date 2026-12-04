@@ -1,0 +1,60 @@
+{
+  "id": "pronouns",
+  "order": 2,
+  "title_en": "Pronouns",
+  "title_si": "සර්වනාම (Pronouns)",
+  "grade_from": 6,
+  "grade_to": 7,
+  "is_published": true,
+  "reviewed_by_teacher": false,
+  "draft_note": "The Sinhala text is a Claude draft. Rewrite it with Gemini (team rule: voice_ai_agent_best_practices.md section 7). Then the English teacher checks the whole topic and sets reviewed_by_teacher to true (ISD-005).",
+  "items": [
+    {"type": "explanation", "text_si": "Pronoun එකක් කියන්නේ නාම පදයක් වෙනුවට භාවිතා කරන වචනයක්. එතකොට එකම නම නැවත නැවත කියන්න ඕනේ නැහැ."},
+    {"type": "explanation", "text_si": "වැඩේ කරන කෙනා වෙනුවට I, you, he, she, it, we, they භාවිතා කරනවා."},
+    {"type": "example", "text_en": "Nimal is my friend. He lives in Kandy.", "text_si": "නිමල් මගේ යාළුවා. එයා මහනුවර ඉන්නවා."},
+    {"type": "example", "text_en": "Sita has a bag. She carries it to school.", "text_si": "සීතාට බෑග් එකක් තියෙනවා. ඇය ඒක ඉස්කෝලෙට ගෙනියනවා."},
+    {"type": "example", "text_en": "The children are hungry. They want rice.", "text_si": "ළමයි බඩගිනියි. එයාලට බත් ඕනේ."},
+    {"type": "explanation", "text_si": "වැඩේ ලැබෙන කෙනා වෙනුවට me, you, him, her, it, us, them භාවිතා කරනවා."},
+    {"type": "example", "text_en": "Please help me.", "text_si": "කරුණාකරලා මට උදව් කරන්න."},
+    {"type": "example", "text_en": "I called my grandmother and talked to her.", "text_si": "මම ආච්චිට කෝල් කරලා එයා එක්ක කතා කළා."},
+    {"type": "example", "text_en": "Our teacher gave us a story book.", "text_si": "අපේ ගුරුතුමිය අපිට කතන්දර පොතක් දුන්නා."}
+  ],
+  "quiz": [
+    {
+      "question": "Fill the gap with he or she: Kamal is my brother. ___ is ten years old.",
+      "accepted_answers": ["he", "he is ten years old"],
+      "explanation_si": "කමල් පිරිමි ළමයෙක්. ඒ නිසා he.",
+      "hint_si": "කමල් පිරිමි ළමයෙක්ද ගැහැණු ළමයෙක්ද?"
+    },
+    {
+      "question": "Fill the gap: My mother cooks for us. I love ___.",
+      "accepted_answers": ["her", "i love her"],
+      "explanation_si": "ආදරේ ලැබෙන්නේ අම්මට. ඇය ගැහැණු කෙනෙක් නිසා her.",
+      "hint_si": "She වෙනුවට වැඩේ ලැබෙන කෙනාට කියන වචනය මොකක්ද?"
+    },
+    {
+      "question": "Fill the gap with it or they: The dog is hungry. ___ wants food.",
+      "accepted_answers": ["it", "it wants food"],
+      "explanation_si": "එක සතෙක් හෝ එක දෙයක් ගැන කියනකොට it.",
+      "hint_si": "මෙතන බල්ලෝ කී දෙනෙක් ඉන්නවද?"
+    },
+    {
+      "question": "Fill the gap: Nimal and I are friends. ___ go to the same school.",
+      "accepted_answers": ["we", "we go to the same school"],
+      "explanation_si": "Nimal and I කියන්නේ මමත් එක්ක දෙන්නෙක්. ඒ නිසා we.",
+      "hint_si": "මමත් ඇතුළුව කට්ටියක් ගැන කියන වචනය මොකක්ද?"
+    },
+    {
+      "question": "Fill the gap: The books are on the table. Please give ___ to me.",
+      "accepted_answers": ["them", "please give them to me"],
+      "explanation_si": "පොත් කිහිපයක් තියෙනවා. වැඩේ ලැබෙන්නේ ඒවාට. ඒ නිසා them.",
+      "hint_si": "They වෙනුවට වැඩේ ලැබෙනකොට කියන වචනය මොකක්ද?"
+    },
+    {
+      "question": "Fill the gap with he or him: I saw Ravi at the shop and waved to ___.",
+      "accepted_answers": ["him", "i saw ravi at the shop and waved to him"],
+      "explanation_si": "අත වැනුවේ රවිට. වැඩේ ලැබෙන්නේ එයාට. ඒ නිසා he නෙවෙයි him.",
+      "hint_si": "To කියන වචනයට පස්සේ එන්නේ he ද him ද?"
+    }
+  ]
+}

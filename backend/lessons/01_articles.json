@@ -7,6 +7,7 @@
   "grade_to": 7,
   "is_published": true,
   "reviewed_by_teacher": false,
+  "draft_note": "The Sinhala text is a Claude draft. Rewrite it with Gemini (team rule: voice_ai_agent_best_practices.md section 7). Then the English teacher checks the whole topic and sets reviewed_by_teacher to true (ISD-005).",
   "items": [
     {"type": "explanation", "text_si": "A සහ an භාවිතා කරන්නේ එක දෙයක් ගැන මුල් වතාවට කියනකොට."},
     {"type": "explanation", "text_si": "ස්වර ශබ්දයකින් පටන් ගන්න වචනයකට an භාවිතා කරනවා. ස්වර කියන්නේ a, e, i, o, u. අනෙක් වචනවලට a භාවිතා කරනවා."},

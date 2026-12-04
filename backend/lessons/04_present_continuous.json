@@ -1,0 +1,60 @@
+{
+  "id": "present-continuous",
+  "order": 4,
+  "title_en": "Present continuous tense",
+  "title_si": "අඛණ්ඩ වර්තමාන කාලය",
+  "grade_from": 6,
+  "grade_to": 8,
+  "is_published": true,
+  "reviewed_by_teacher": false,
+  "draft_note": "The Sinhala text is a Claude draft. Rewrite it with Gemini (team rule: voice_ai_agent_best_practices.md section 7). Then the English teacher checks the whole topic and sets reviewed_by_teacher to true (ISD-005).",
+  "items": [
+    {"type": "explanation", "text_si": "Present continuous කාලය භාවිතා කරන්නේ මේ මොහොතේ සිද්ධ වෙන දේවල් ගැන කියන්න."},
+    {"type": "explanation", "text_si": "ඒක හදන්නේ am, is හෝ are එක්ක ක්‍රියාපදයට ing එකතු කරලා."},
+    {"type": "example", "text_en": "I am reading a book now.", "text_si": "මම දැන් පොතක් කියවනවා."},
+    {"type": "example", "text_en": "She is singing a song.", "text_si": "ඇය සින්දුවක් කියනවා."},
+    {"type": "example", "text_en": "They are playing in the garden.", "text_si": "එයාලා වත්තේ සෙල්ලම් කරනවා."},
+    {"type": "explanation", "text_si": "I එක්ක am. He, she, it එක්ක is. You, we, they එක්ක are."},
+    {"type": "example", "text_en": "It is raining outside.", "text_si": "එළියේ වහිනවා."},
+    {"type": "example", "text_en": "We are eating dinner now.", "text_si": "අපි දැන් රෑ කෑම කනවා."},
+    {"type": "example", "text_en": "Look! The bus is coming.", "text_si": "බලන්න! බස් එක එනවා."}
+  ],
+  "quiz": [
+    {
+      "question": "Fill the gap with am, is or are: I ___ writing a letter.",
+      "accepted_answers": ["am", "i am writing a letter"],
+      "explanation_si": "I එක්ක හැම වෙලේම am.",
+      "hint_si": "I එක්ක එන්නේ මොන වචනයද?"
+    },
+    {
+      "question": "Fill the gap with am, is or are: The boys ___ swimming in the river.",
+      "accepted_answers": ["are", "the boys are swimming in the river"],
+      "explanation_si": "The boys කියන්නේ කිහිප දෙනෙක්. ඒ නිසා are.",
+      "hint_si": "මෙතන ළමයි කී දෙනෙක්ද?"
+    },
+    {
+      "question": "Fill the gap with the ing form of eat: My sister is ___ a mango.",
+      "accepted_answers": ["eating", "my sister is eating a mango"],
+      "explanation_si": "Present continuous එකේ ක්‍රියාපදයට ing එකතු වෙනවා. Eat වෙනවා eating.",
+      "hint_si": "Eat එකට ing එකතු කරන්න."
+    },
+    {
+      "question": "Fill the gap with am, is or are: It ___ raining now.",
+      "accepted_answers": ["is", "it is raining now"],
+      "explanation_si": "It එක්ක is.",
+      "hint_si": "He, she, it එක්ක එන්නේ මොන වචනයද?"
+    },
+    {
+      "question": "Fill the gap with the ing form of run: The dog is ___ in the park.",
+      "accepted_answers": ["running", "the dog is running in the park"],
+      "explanation_si": "Run එකේ අන්තිම n අකුර දෙපාරක් ලියලා ing එකතු කරනවා. ඒ නිසා running.",
+      "hint_si": "Run එකේ අන්තිම අකුර ගැන හිතන්න."
+    },
+    {
+      "question": "Fill the gap with the ing form of write: Ama is ___ a story.",
+      "accepted_answers": ["writing", "ama is writing a story"],
+      "explanation_si": "Write එකේ අන්තිම e අකුර අයින් කරලා ing එකතු කරනවා. ඒ නිසා writing.",
+      "hint_si": "Write එකේ අන්තිම e අකුරට මොකද වෙන්නේ?"
+    }
+  ]
+}
