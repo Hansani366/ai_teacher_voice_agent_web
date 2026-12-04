@@ -10,7 +10,7 @@
 | Planned period | Week 23 (02-11-2026 to 08-11-2026) |
 | Tools | Docker Desktop and Docker Compose. GitLab CI/CD and Docker Hub. Nginx. |
 | Standard | ISO/IEC/IEEE 29148:2018 |
-| Status | Version 1.2 (waiting for review) |
+| Status | Version 1.3 (waiting for review) |
 
 ### Version history
 
@@ -19,6 +19,7 @@
 | 1.0 | 02-11-2026 | First draft after the requirement meeting |
 | 1.1 | 21-11-2026 | Added the Industry Scoping Document as REF-12. |
 | 1.2 | 24-11-2026 | Removed the separate UI/UX design stage and the Figma wireframe. The goal of the project is the pipeline. |
+| 1.3 | 04-12-2026 | Section 4.2: the test plan follows ISO/IEC/IEEE 29119-3 and not IEEE 730. IEEE 730 is for the QA plan. |
 
 ## 1. Introduction
 
@@ -410,7 +411,7 @@ Developer testing:
 
 QA:
 
-- Write a short test plan that follows IEEE 730 (REF-03).
+- Write a short test plan that follows ISO/IEC/IEEE 29119-3 (REF-04). IEEE 730 (REF-03) is for the QA plan and not for the test plan.
 - Run every test case in section 4.3.
 - Break the pipeline on purpose and check that it stops.
 - Record results in a test report that follows ISO/IEC/IEEE 29119-3 (REF-04). Attach pipeline logs and Docker logs and screenshots of Docker Hub.
