@@ -10,7 +10,7 @@ Everything this project needs is in this folder. So the repo works on its own.
 | [industry_scope.md](industry_scope.md) | The Industry Scoping Document (ISD). The MUST and MUST NOT rules for a product for children. IDs `ISD-*`. |
 | [psychology_research.md](psychology_research.md) | Research on how children learn. It maps each idea to SRS requirement IDs. Paper titles are copied exactly. |
 | [how_to_run_and_test.md](how_to_run_and_test.md) | How to run the app on your own computer. Automatic checks, API tests with curl and a test script for a voice lesson. |
-| [deployment_guide.md](deployment_guide.md) | How to deploy the app on a VPS with HTTPS. Then run a test lesson. |
+| [deployment_guide.md](deployment_guide.md) | How to set up the VPS with HTTPS once. How to release and roll back with the GitLab CI/CD pipeline. Then run a test lesson. |
 
 ## UI design
 

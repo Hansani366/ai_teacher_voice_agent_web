@@ -2,6 +2,8 @@
 
 How to put the AI Teacher online. It goes from a clean VPS to a test lesson.
 
+You set up the server by hand once (sections 1 to 8). After that every release goes through the GitLab CI/CD pipeline on a release tag (section 9). The pipeline uses the steps from the week 23 CI/CD training project (SRS FR-053 to FR-060).
+
 The app runs as four Docker containers on one VPS: `db` and `api` and `agent` and `web`. The LiveKit server runs somewhere else. The agent connects out to it. The browser connects to it too.
 
 ```
@@ -20,23 +22,26 @@ You need these things:
 - A Vertex AI service account key (JSON) with access to Gemini. For the pipeline approach it also needs Speech-to-Text and Text-to-Speech.
 - A spend limit on every AI service (ISD-013). Set a budget alert on the Google Cloud project.
 
-## 2. Get the code
+## 2. Prepare the server
+
+The server does not need the code. The pipeline copies `docker-compose.yml` and `deploy/remote_deploy.sh` to the app folder on each release. The images come from Docker Hub.
 
 1. Log in to the server:
    ```bash
    ssh <user>@<vps>
    ```
-2. Check Docker:
+2. Check Docker. Compose must be version 2.20 or newer for `--wait-timeout`:
    ```bash
    docker --version && docker compose version
    ```
-3. Clone the repo:
+3. Create the app folder. The deploy job uses this path (`APP_DIR` in `.gitlab-ci.yml`):
    ```bash
-   sudo mkdir -p /opt/voice-ai-agents && cd /opt/voice-ai-agents
-   sudo git clone <repo-url> hutch_ai_teacher_sinhala_agent
-   sudo chown -R $USER: hutch_ai_teacher_sinhala_agent && cd hutch_ai_teacher_sinhala_agent
+   sudo mkdir -p /opt/voice-ai-agents/hutch_ai_teacher_sinhala_agent
+   sudo chown -R $USER: /opt/voice-ai-agents/hutch_ai_teacher_sinhala_agent
+   cd /opt/voice-ai-agents/hutch_ai_teacher_sinhala_agent
    ```
-   If the repo is private then `git clone` needs a token or a deploy key.
+4. Copy `sample.env` from the repo into this folder. Use `scp` from your laptop.
+5. Create a deploy user for the pipeline. It needs the `docker` group and write access to the app folder only. Give it its own SSH key (section 9).
 
 ## 3. Add the secret files
 
@@ -69,14 +74,19 @@ Some settings are for test servers only. Never use them on the pilot server.
 
 With `SMS_PROVIDER=console` and `OTP_TEST_CODE` anyone can log in with any phone number. So a test server must only have adult testers (ISD-025). It must not have real student data.
 
-## 4. Build and start
+## 4. First start
+
+Push the first release tag (section 9). The deploy job starts the four containers and checks the health API.
+
+To check the containers on the server:
 
 ```bash
-docker compose up -d --build
-docker compose ps                 # all four containers are "running", db is "healthy"
+docker compose --env-file .env --env-file release.env ps    # all four are "healthy"
 docker compose logs -f agent      # look for "registered worker" and no errors
 docker compose logs api           # look for "Loaded 2 lesson files"
 ```
+
+`release.env` holds the image names and the tag of the live release. Always pass it with `up` and `pull`. Without it Compose looks for local images and tries to build them. `logs` and `ps` and `exec` work without it.
 
 The API creates the tables and loads `backend/lessons/` at every start.
 
@@ -139,7 +149,11 @@ Before the first real session check that the Gemini Live model accepts the setti
 docker exec hutch-ai-teacher-sinhala-agent uv run python -m ai_teacher_agent.check_live
 ```
 
-It prints OK or FAILED for each option. Turn on `GEMINI_LANGUAGE=si-LK` or `GEMINI_PROACTIVE_AUDIO` or `GEMINI_AFFECTIVE_DIALOG` only if it prints OK. Then run `docker compose up -d` again.
+It prints OK or FAILED for each option. Turn on `GEMINI_LANGUAGE=si-LK` or `GEMINI_PROACTIVE_AUDIO` or `GEMINI_AFFECTIVE_DIALOG` only if it prints OK. Then restart the app with the same images:
+
+```bash
+docker compose --env-file .env --env-file release.env up -d --no-build
+```
 
 Also check these points for each AI service and write them in the week 24 decision record:
 
@@ -168,14 +182,75 @@ Use an adult tester. Use a test server with `OTP_TEST_CODE` set and `REQUIRE_TEA
    ```
 10. Check that no audio files are stored on the server or on LiveKit (ISD-021). The agent starts every session with `record=False`.
 
-## Update
+## 9. Release with the GitLab CI/CD pipeline
+
+`.gitlab-ci.yml` has four stages:
+
+| Stage | Jobs | When it runs | What it does |
+| --- | --- | --- | --- |
+| test | `lint-python` and `test-api` and `test-agent` and `test-web` | Every push | Ruff. The API pytest tests. An import check of every agent module. The web build. A failed job stops the pipeline (FR-054). |
+| build | `build-images` | Every push except Dependabot branches | Builds the api and agent and web images. The API gets the version: the tag on a release and the short commit hash otherwise. Keeps the images in the project's GitLab Container Registry for the next job. |
+| push | `push-images` | `main` and release tags | Pushes the three images to Docker Hub with the short commit hash. A release also gets the tag name (FR-055). |
+| deploy | `deploy-pilot` | Release tags only | Copies the compose file and `deploy/remote_deploy.sh` to the server over SSH. Pulls the new images and restarts the app. Then calls `APP_URL/api/health` until it answers `ok` with the version of the tag (FR-056 and FR-057). |
+
+### GitLab CI/CD variables
+
+Add them in Settings > CI/CD > Variables. Mark every one as **protected**. Mark the secrets as **masked** too.
+
+| Variable | Masked | Value |
+| --- | --- | --- |
+| `DOCKERHUB_USERNAME` | yes | The Docker Hub user or team name |
+| `DOCKERHUB_TOKEN` | yes | A Docker Hub access token with read and write rights to the three repositories only. Never the account password. |
+| `SSH_PRIVATE_KEY_B64` | yes | The deploy key on one line: `base64 < id_deploy \| tr -d '\n'` |
+| `SSH_KNOWN_HOSTS` | no | The output of `ssh-keyscan <server>`. The job checks the server key with it. |
+| `DEPLOY_HOST` | no | The server host name or IP |
+| `DEPLOY_USER` | no | The deploy user from section 2 |
+| `APP_URL` | no | The public HTTPS address such as `https://teacher.example.lk` |
+
+The app secrets (LiveKit and Vertex AI and JWT and the database) are **not** pipeline variables. They stay in `.env` and the Vertex key file on the server (FR-059 and NFR-015).
+
+Also in GitLab:
+
+- Protect `main` and the tags `v*` in Settings > Repository. Then only the Tech Lead and the team can push a release tag.
+- Turn on "Pipelines must succeed" in Settings > Merge requests.
+- Keep the GitLab Container Registry on. The build and push jobs use it with their own login.
+- Keep the three Docker Hub repositories private. The images belong to a children's app.
+
+### Release
+
+1. Merge the work into `main`. Release outside school hours.
+2. Create a release tag with the Cybergate naming rule and push it:
+   ```bash
+   git tag -a v1.0.0-alpha.1 -m "v1.0.0-alpha.1"
+   git push origin v1.0.0-alpha.1
+   ```
+3. The pipeline tests and builds and pushes the images. Then it deploys them.
+4. The old agent stops taking new lessons. It lets the running lessons finish first (at most 20 minutes). So the deploy job can take up to 21 minutes (FR-060).
+5. The deploy job passes only when the health API returns the tag as the version.
+6. Run a short test lesson (section 8).
+
+The server script writes the image names and the tag to `release.env`. The last release is kept in `release.env.previous`. The script removes this app's old images. It never runs `docker system prune`.
+
+### Roll back
+
+1. Open Operate > Environments > pilot in GitLab.
+2. Find the last working deployment and press **Rollback**.
+3. GitLab runs the deploy job of that older tag again. The server pulls the older images from Docker Hub.
+4. Check `/api/health` and run a short test lesson.
+
+If GitLab is down you can roll back on the server. Log in to Docker Hub first. Then run the script with the older tag:
 
 ```bash
 cd /opt/voice-ai-agents/hutch_ai_teacher_sinhala_agent
-git pull && docker compose up -d --build
+docker login -u <docker hub user>
+sh deploy/remote_deploy.sh "$PWD" <docker hub user> v1.0.0-alpha.1
 ```
 
-The database stays in the `db-data` volume. There is no Alembic yet. So a change to a table needs a migration first (see the readme TODOs).
+The database stays in the `db-data` volume during a release and a rollback. There is no Alembic yet. So a change to a table needs a migration first (see the readme TODOs). A rollback does not undo a table change.
+
+### Build on the server (emergency only)
+
+When Docker Hub or GitLab cannot be used you can build from a copy of the repo on the server with `docker compose up -d --build`. The images then get the version `local`. Go back to the pipeline at the next release.
 
 ## Backup
 

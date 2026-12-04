@@ -135,3 +135,10 @@ def test_delete_me(client, student):
     client.post("/api/sessions", json={"topic_id": "articles"}, headers=student)
     assert client.delete("/api/me", headers=student).json()["deleted"]
     assert client.get("/api/me", headers=student).status_code == 401
+
+
+def test_health_returns_the_version(client):
+    # The deploy job compares this version with the release tag
+    body = client.get("/api/health").json()
+    assert body["status"] == "ok"
+    assert body["version"] == "dev"

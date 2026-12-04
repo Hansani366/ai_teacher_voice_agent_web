@@ -22,6 +22,10 @@ RUN uv sync --locked --no-dev --no-install-project
 COPY backend/ .
 RUN uv sync --locked --no-dev && chown -R appuser:appuser /app
 
+# The pipeline passes the release tag or the short commit hash. /api/health returns it.
+ARG APP_VERSION=dev
+ENV APP_VERSION=${APP_VERSION}
+
 USER appuser
 
 EXPOSE 8000

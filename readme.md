@@ -71,7 +71,7 @@ You need Python 3.11 and [uv](https://docs.astral.sh/uv/) and Node.js 24. Copy `
 cd backend
 uv sync
 DATABASE_URL=sqlite:///./dev.db uv run python -m ai_teacher_api
-uv run pytest -q                                   # 11 tests on SQLite
+uv run pytest -q                                   # 12 tests on SQLite
 
 # 2. Agent. Put the Vertex AI key at the repo root as vertex_ai_service_account_key.json.
 cd agent
@@ -100,12 +100,16 @@ For a local test set `OTP_TEST_CODE=123456` and `REQUIRE_TEACHER_REVIEW=false` i
 
 ## Docker
 
+On your own computer:
+
 ```bash
 cp sample.env .env                    # then fill in the real values
 # copy the Vertex AI key here as vertex_ai_service_account_key.json
 docker compose up -d --build
 docker compose logs -f agent          # look for "registered worker"
 ```
+
+On the server a release goes through the GitLab CI/CD pipeline in [.gitlab-ci.yml](.gitlab-ci.yml). It has test and build and push and deploy stages (SRS FR-053 to FR-060). It deploys only on a release tag such as `v1.0.0-alpha.1`. Then it checks that `/api/health` returns that tag as the version. See section 9 of the deployment guide.
 
 The web app is on `127.0.0.1:${WEB_PORT}`. The host Nginx adds HTTPS in front of it. See [docs/deployment_guide.md](docs/deployment_guide.md).
 

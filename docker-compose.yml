@@ -1,5 +1,12 @@
 # The AI Teacher: database, API, voice agent and web app.
-# Built on the server from this cloned repo: docker compose up -d --build
+#
+# Release (the normal way): the GitLab CI/CD pipeline builds the images and pushes
+# them to Docker Hub. On a release tag the deploy job copies this file to the server
+# and runs deploy/remote_deploy.sh. That script writes release.env with the image
+# names and the tag, then runs:
+#   docker compose --env-file .env --env-file release.env up -d --no-build
+# Local run or emergency fix: docker compose up -d --build (builds from this repo).
+#
 # All services share one bridge network. Only the web container has a port on
 # the host, and only on 127.0.0.1: the host Nginx adds HTTPS in front of it.
 # The LiveKit server runs elsewhere (LIVEKIT_URL in .env).
@@ -29,7 +36,9 @@ services:
     build:
       context: .
       dockerfile: backend/Dockerfile
-    image: ai-teacher-api:latest
+      args:
+        APP_VERSION: ${APP_TAG:-local}
+    image: ${API_IMAGE:-ai-teacher-api}:${APP_TAG:-local}
     container_name: ai-teacher-api
     env_file:
       - .env
@@ -38,6 +47,16 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
     restart: unless-stopped
 
   # The voice agent (LiveKit worker). It connects out to LIVEKIT_URL and calls the API.
@@ -45,7 +64,7 @@ services:
     build:
       context: .
       dockerfile: agent/Dockerfile
-    image: hutch-ai-teacher-sinhala-agent:latest
+    image: ${AGENT_IMAGE:-hutch-ai-teacher-sinhala-agent}:${APP_TAG:-local}
     # The container name and AI_AGENT_NAME share this identifier. Change them together.
     container_name: hutch-ai-teacher-sinhala-agent
     env_file:
@@ -58,7 +77,24 @@ services:
       # The container runs as UID 10001, so the file must be readable by it.
       - ./vertex_ai_service_account_key.json:/app/vertex_ai_service_account_key.json:ro
     depends_on:
-      - api
+      api:
+        condition: service_healthy
+    # The LiveKit worker answers on AGENT_PORT (8081) inside the container. It says
+    # OK only after it has registered with the LiveKit server.
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/', timeout=3)
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    # On a new release Docker stops the old agent with SIGTERM. The worker takes no
+    # new lessons and lets the running ones finish (20 minutes at most, FR-040).
+    # So a release never cuts a child's lesson. Release outside school hours.
+    stop_grace_period: 21m
     restart: unless-stopped
 
   # The React app, served by Nginx. /api goes to the api container (web/nginx.conf).
@@ -66,12 +102,13 @@ services:
     build:
       context: .
       dockerfile: web/Dockerfile
-    image: ai-teacher-web:latest
+    image: ${WEB_IMAGE:-ai-teacher-web}:${APP_TAG:-local}
     container_name: ai-teacher-web
     ports:
       - "127.0.0.1:${WEB_PORT:-8030}:80"
     depends_on:
-      - api
+      api:
+        condition: service_healthy
     restart: unless-stopped
 
 volumes:
