@@ -63,7 +63,8 @@ export const t = {
   stopsDone: (done: number, total: number) => `නැවතුම් ${done} / ${total}`,
   mapLabel: "ඉගෙනුම් මාවතේ සිතියම",
   // The places on the path, in order. More stops than places use them again.
-  places: ["ගම", "කුඹුරු", "තේ කඳු", "දිය ඇල්ල", "වෙරළ"],
+  // They match the icons in Art.tsx (PLACE_COUNT). TODO(si-ui): check the last three.
+  places: ["ගම", "කුඹුරු", "තේ කඳු", "දිය ඇල්ල", "වෙරළ", "පන්සල", "වැව", "වනය"],
   stopStatus: { done: "ඉවරයි", here: "ඔබ මෙතන", next: "ඉදිරියට" } as Record<string, string>,
   stopOf: (n: number, place: string) => `නැවතුම ${n} · ${place}`,
   stopAria: (n: number, place: string, topic: string, status: string, coins: string) =>

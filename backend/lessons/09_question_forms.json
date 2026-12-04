@@ -1,0 +1,60 @@
+{
+  "id": "question-forms",
+  "order": 9,
+  "title_en": "Question forms",
+  "title_si": "ප්‍රශ්න හදන හැටි",
+  "grade_from": 7,
+  "grade_to": 10,
+  "is_published": true,
+  "reviewed_by_teacher": false,
+  "draft_note": "The Sinhala text is a Claude draft. Rewrite it with Gemini (team rule: voice_ai_agent_best_practices.md section 7). Then the English teacher checks the whole topic and sets reviewed_by_teacher to true (ISD-005).",
+  "items": [
+    {"type": "explanation", "text_si": "ප්‍රශ්නයක් හදනකොට am, is, are වගේ වචනය කර්තෘට කලින් දානවා. You are happy වෙනවා Are you happy?"},
+    {"type": "example", "text_en": "Are you ready?", "text_si": "ඔයා ලෑස්තිද?"},
+    {"type": "explanation", "text_si": "Present simple ප්‍රශ්නවලට do හෝ does භාවිතා කරනවා. He, she, it එක්ක does. අතීතය ගැන අහනකොට did."},
+    {"type": "example", "text_en": "Do you like mangoes?", "text_si": "ඔයා අඹවලට කැමතිද?"},
+    {"type": "example", "text_en": "Does she live in Colombo?", "text_si": "ඇය ඉන්නේ කොළඹද?"},
+    {"type": "explanation", "text_si": "What, where, when, who, why, how වගේ වචන ප්‍රශ්නයේ මුලට එනවා."},
+    {"type": "example", "text_en": "Where is my pencil?", "text_si": "මගේ පැන්සල කොහෙද?"},
+    {"type": "example", "text_en": "What is your name?", "text_si": "ඔයාගේ නම මොකක්ද?"},
+    {"type": "example", "text_en": "When did you come home?", "text_si": "ඔයා ගෙදර ආවේ කවද්ද?"}
+  ],
+  "quiz": [
+    {
+      "question": "Fill the gap with do or does: ___ you play cricket?",
+      "accepted_answers": ["do", "do you play cricket"],
+      "explanation_si": "You එක්ක do.",
+      "hint_si": "You එක්ක do ද does ද?"
+    },
+    {
+      "question": "Fill the gap with do or does: ___ your brother go to school?",
+      "accepted_answers": ["does", "does your brother go to school"],
+      "explanation_si": "Your brother කියන්නේ he. He එක්ක does.",
+      "hint_si": "Brother වෙනුවට කියන pronoun එක මොකක්ද?"
+    },
+    {
+      "question": "Fill the gap with is or are: ___ they your friends?",
+      "accepted_answers": ["are", "are they your friends"],
+      "explanation_si": "They එක්ක are.",
+      "hint_si": "They එක්ක is ද are ද?"
+    },
+    {
+      "question": "Fill the gap with where or when: ___ is the library? It is next to the office.",
+      "accepted_answers": ["where", "where is the library"],
+      "explanation_si": "උත්තරයෙන් කියන්නේ තැනක්. තැනක් අහනකොට where.",
+      "hint_si": "උත්තරයෙන් කියන්නේ තැනක්ද වෙලාවක්ද?"
+    },
+    {
+      "question": "Fill the gap with what or who: ___ is your teacher? Mrs Perera is my teacher.",
+      "accepted_answers": ["who", "who is your teacher"],
+      "explanation_si": "උත්තරය කෙනෙක්. කෙනෙක් ගැන අහනකොට who.",
+      "hint_si": "උත්තරය කෙනෙක්ද දෙයක්ද?"
+    },
+    {
+      "question": "Fill the gap with did or does: ___ you finish your homework yesterday?",
+      "accepted_answers": ["did", "did you finish your homework yesterday"],
+      "explanation_si": "Yesterday කියන්නේ අතීතය. අතීතය ගැන අහනකොට did.",
+      "hint_si": "Yesterday කියන්නේ කවද්ද?"
+    }
+  ]
+}

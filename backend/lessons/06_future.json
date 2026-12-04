@@ -1,0 +1,60 @@
+{
+  "id": "future",
+  "order": 6,
+  "title_en": "Future with will and going to",
+  "title_si": "අනාගතය: will සහ going to",
+  "grade_from": 8,
+  "grade_to": 9,
+  "is_published": true,
+  "reviewed_by_teacher": false,
+  "draft_note": "The Sinhala text is a Claude draft. Rewrite it with Gemini (team rule: voice_ai_agent_best_practices.md section 7). Then the English teacher checks the whole topic and sets reviewed_by_teacher to true (ISD-005).",
+  "items": [
+    {"type": "explanation", "text_si": "අනාගතයේ වෙන දේවල් ගැන කියන්න will සහ going to භාවිතා කරනවා."},
+    {"type": "explanation", "text_si": "මේ මොහොතේම ගන්න තීරණයකට හෝ පොරොන්දුවකට will භාවිතා කරනවා. Will එකට පස්සේ ක්‍රියාපදය වෙනස් වෙන්නේ නැහැ."},
+    {"type": "example", "text_en": "I will help you with your homework.", "text_si": "මම ඔයාගේ ගෙදර වැඩට උදව් කරන්නම්."},
+    {"type": "example", "text_en": "It is cold. I will close the window.", "text_si": "සීතලයි. මම ජනේලය වහන්නම්."},
+    {"type": "example", "text_en": "I promise I will call you tomorrow.", "text_si": "මම හෙට ඔයාට කෝල් කරනවා කියලා පොරොන්දු වෙනවා."},
+    {"type": "explanation", "text_si": "කලින්ම සැලසුම් කරපු දේකට am, is, are going to භාවිතා කරනවා. දැන් පේන දේකින් අනාගතය කියනකොටත් going to."},
+    {"type": "example", "text_en": "We are going to visit Kandy next month.", "text_si": "අපි ලබන මාසේ මහනුවර යන්න සැලසුම් කරලා තියෙන්නේ."},
+    {"type": "example", "text_en": "She is going to buy a new bicycle.", "text_si": "ඇය අලුත් බයිසිකලයක් ගන්න හිතාගෙන ඉන්නේ."},
+    {"type": "example", "text_en": "Look at the clouds. It is going to rain.", "text_si": "වලාකුළු බලන්න. වහින්න යනවා."}
+  ],
+  "quiz": [
+    {
+      "question": "Fill the gap with will or going: Wait, I ___ open the door for you.",
+      "accepted_answers": ["will", "wait i will open the door for you"],
+      "explanation_si": "මේ මොහොතේම ගත්ත තීරණයක්. ඒ නිසා will.",
+      "hint_si": "කලින් සැලසුම් කරපු දෙයක්ද, දැන් ගත්ත තීරණයක්ද?"
+    },
+    {
+      "question": "Fill the gap with is or are: They ___ going to play football after school.",
+      "accepted_answers": ["are", "they are going to play football after school"],
+      "explanation_si": "They එක්ක are.",
+      "hint_si": "They එක්ක එන්නේ is ද are ද?"
+    },
+    {
+      "question": "Fill the gap with am, is or are: I ___ going to study tonight.",
+      "accepted_answers": ["am", "i am going to study tonight"],
+      "explanation_si": "I එක්ක am.",
+      "hint_si": "I එක්ක එන්නේ මොන වචනයද?"
+    },
+    {
+      "question": "Fill the gap with is or are: My father ___ going to paint the house.",
+      "accepted_answers": ["is", "my father is going to paint the house"],
+      "explanation_si": "My father කියන්නේ එක කෙනෙක්. ඒ නිසා is.",
+      "hint_si": "එක කෙනෙක් ගැන කියනකොට is ද are ද?"
+    },
+    {
+      "question": "Fill the gap with will or going: Look at that dark sky. It is ___ to rain.",
+      "accepted_answers": ["going", "it is going to rain", "look at that dark sky it is going to rain"],
+      "explanation_si": "දැන් පේන දේකින් අනාගතය ගැන කියනවා. ඒ නිසා going to.",
+      "hint_si": "It is එකට පස්සේ will එන්නේ නැහැ."
+    },
+    {
+      "question": "Fill the gap with the verb play: Tomorrow I will ___ with my cousins.",
+      "accepted_answers": ["play", "tomorrow i will play with my cousins"],
+      "explanation_si": "Will එකට පස්සේ ක්‍රියාපදය වෙනස් වෙන්නේ නැහැ. ඒ නිසා plays හෝ played නෙවෙයි play.",
+      "hint_si": "Will එකට පස්සේ ක්‍රියාපදයට s හෝ ed එකතු වෙනවද?"
+    }
+  ]
+}

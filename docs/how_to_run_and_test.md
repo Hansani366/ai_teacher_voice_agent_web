@@ -32,7 +32,7 @@ Install the dependencies once:
 Run all four after every change. All four must pass.
 
 ```bash
-# Backend: 12 tests on SQLite
+# Backend: 13 tests on SQLite
 (cd backend && uv run pytest -q)
 
 # Agent: every module imports (a fake key is enough)
@@ -97,7 +97,7 @@ cd backend
 DATABASE_URL=sqlite:///./dev.db uv run python -m ai_teacher_api
 ```
 
-Look for `Loaded 2 lesson files` and `Uvicorn running on http://0.0.0.0:8000`. Leave it running. Use a second terminal for the next steps.
+Look for `Loaded 10 lesson files` and `Uvicorn running on http://0.0.0.0:8000`. Leave it running. Use a second terminal for the next steps.
 
 To start again with an empty database stop the API and delete `backend/dev.db`.
 

@@ -34,10 +34,34 @@ def test_wrong_otp(client):
 
 def test_topics_follow_grade(client, student):
     ids = [t["id"] for t in client.get("/api/topics", headers=student).json()["topics"]]
-    assert ids == ["articles", "present-simple"]
-    client.patch("/api/me", json={"grade": 8}, headers=student)
+    assert ids == ["articles", "pronouns", "present-simple", "present-continuous", "past-simple",
+                   "prepositions", "adjectives", "question-forms"]
+    client.patch("/api/me", json={"grade": 11}, headers=student)
     ids = [t["id"] for t in client.get("/api/topics", headers=student).json()["topics"]]
-    assert ids == ["present-simple"]
+    assert ids == ["modal-verbs"]
+
+
+def test_lesson_files():
+    """SRS 3.9.4 and TC-008: 10 topics, each with explanations, at least five examples and a quiz.
+    The learning path map has room for at most eight stops in one grade."""
+    import json
+    from pathlib import Path
+
+    files = sorted((Path(__file__).resolve().parents[1] / "lessons").glob("*.json"))
+    lessons = [json.loads(f.read_text(encoding="utf-8")) for f in files]
+    assert len(lessons) == 10
+    assert [x["order"] for x in lessons] == list(range(1, 11))
+    assert len({x["id"] for x in lessons}) == 10
+    for x in lessons:
+        types = [i["type"] for i in x["items"]]
+        assert "explanation" in types and types.count("example") >= 5, x["id"]
+        assert len(x["quiz"]) >= 5, x["id"]
+        for q in x["quiz"]:
+            assert q["accepted_answers"] and q["explanation_si"] and q["hint_si"], q["question"]
+            assert all(is_correct(a, q["accepted_answers"]) for a in q["accepted_answers"])
+    for grade in range(6, 12):
+        stops = [x for x in lessons if x["grade_from"] <= grade <= x["grade_to"]]
+        assert 1 <= len(stops) <= 8, grade
 
 
 def test_agent_routes_need_the_key(client, student):

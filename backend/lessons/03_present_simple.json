@@ -7,6 +7,7 @@
   "grade_to": 8,
   "is_published": true,
   "reviewed_by_teacher": false,
+  "draft_note": "The Sinhala text is a Claude draft. Rewrite it with Gemini (team rule: voice_ai_agent_best_practices.md section 7). Then the English teacher checks the whole topic and sets reviewed_by_teacher to true (ISD-005).",
   "items": [
     {"type": "explanation", "text_si": "Present simple කාලය භාවිතා කරන්නේ හැමදාම කරන දේවල් සහ පුරුදු ගැන කියන්න."},
     {"type": "explanation", "text_si": "I, you, we, they එක්ක ක්‍රියාපදය වෙනස් වෙන්නේ නැහැ."},
