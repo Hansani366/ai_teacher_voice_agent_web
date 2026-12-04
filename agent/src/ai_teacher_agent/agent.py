@@ -61,7 +61,7 @@ async def show_on_screen(job_ctx: JobContext, payload: dict) -> None:
     try:
         await job_ctx.room.local_participant.send_text(json.dumps(payload, ensure_ascii=False),
                                                        topic=SCREEN_TOPIC)
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         logger.warning("Could not update the lesson screen: %s", e)
 
 

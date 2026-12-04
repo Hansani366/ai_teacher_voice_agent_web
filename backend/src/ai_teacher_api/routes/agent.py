@@ -13,7 +13,14 @@ from sqlalchemy.orm import Session
 
 from ..auth import agent_key, now
 from ..db import get_db
-from ..learning import check_answer, lesson_items, progress_row, quiz_score, quiz_states, student_summary
+from ..learning import (
+    check_answer,
+    lesson_items,
+    progress_row,
+    quiz_score,
+    quiz_states,
+    student_summary,
+)
 from ..models import LessonSession, Student, Topic
 
 router = APIRouter(prefix="/api/agent/sessions/{session_id}", dependencies=[Depends(agent_key)])

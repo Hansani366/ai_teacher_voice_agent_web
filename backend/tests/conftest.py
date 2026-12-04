@@ -14,11 +14,11 @@ os.environ.update({
     "LIVEKIT_API_SECRET": "devsecret-devsecret-devsecret-123",
 })
 
-import pytest  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
+import pytest
+from fastapi.testclient import TestClient
 
-from ai_teacher_api.db import Base, engine  # noqa: E402
-from ai_teacher_api.main import app  # noqa: E402
+from ai_teacher_api.db import Base, engine
+from ai_teacher_api.main import app
 
 AGENT = {"X-Agent-Key": "test-agent-key"}
 

@@ -1,7 +1,7 @@
 """Lesson, quiz and progress rules shared by the student and agent routes."""
 
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from sqlalchemy import select
@@ -11,7 +11,15 @@ from . import config
 from .answers import is_correct
 from .auth import aware, now
 from .lessons import visible_topics_filter
-from .models import LessonItem, LessonSession, Progress, QuizAttempt, QuizQuestion, Student, Topic
+from .models import (
+    LessonItem,
+    LessonSession,
+    Progress,
+    QuizAttempt,
+    QuizQuestion,
+    Student,
+    Topic,
+)
 
 # FR-032: a wrong answer gets one more try before the correct answer is given
 MAX_TRIES = 2
@@ -25,7 +33,7 @@ def _local_day_start() -> datetime:
     """The start of today in TIMEZONE, given in UTC. Times are stored in UTC, and
     SQLite drops the timezone when it compares, so the bound must be UTC too."""
     tz = ZoneInfo(config.TIMEZONE)
-    return datetime.combine(local_today(), datetime.min.time(), tzinfo=tz).astimezone(timezone.utc)
+    return datetime.combine(local_today(), datetime.min.time(), tzinfo=tz).astimezone(UTC)
 
 
 # ---------- topics ----------
