@@ -130,7 +130,7 @@ The product has five parts:
 | ID | Document |
 | --- | --- |
 | REF-01 | ISO/IEC/IEEE 29148:2018. Requirements engineering. |
-| REF-02 | ISO/IEC 25010. Software product quality model. |
+| REF-02 | ISO/IEC 25010:2023. Product quality model. |
 | REF-03 | IEEE 730. Software quality assurance processes. |
 | REF-04 | ISO/IEC/IEEE 29119-3. Test documentation. |
 | REF-05 | Cybergate best practices (`cybergate_best_practices.md`). Git branch and tag names. |
@@ -270,14 +270,14 @@ Use Nginx when the app needs one public port for both the web page and the API. 
 
 ### 3.3 Usability Requirements
 
-| ID | Area (ISO/IEC 25010) | Requirement |
+| ID | Area (ISO/IEC 25010:2023) | Requirement |
 | --- | --- | --- |
 | NFR-001 | Interaction capability | A new developer shall run the app on a laptop within 10 minutes by following the README. |
 | NFR-002 | Interaction capability | The task page shall work without side scrolling on screens from 360px wide. |
 
 ### 3.4 Performance Requirements
 
-| ID | Area (ISO/IEC 25010) | Requirement |
+| ID | Area (ISO/IEC 25010:2023) | Requirement |
 | --- | --- | --- |
 | NFR-003 | Performance efficiency | A full pipeline from push to deployment should finish within 10 minutes. |
 | NFR-004 | Performance efficiency | The frontend image should be smaller than 100 MB. |
@@ -302,7 +302,7 @@ The app uses one PostgreSQL database with one table.
 ### 3.7 Standards Compliance
 
 - This document follows ISO/IEC/IEEE 29148:2018 (REF-01).
-- Quality requirements use the ISO/IEC 25010 areas (REF-02).
+- Quality requirements use the quality characteristics of ISO/IEC 25010:2023 (REF-02). Availability is part of Reliability. Confidentiality is part of Security. Flexibility was called Portability in the 2011 version.
 - The QA plan follows IEEE 730 (REF-03). The test report follows ISO/IEC/IEEE 29119-3 (REF-04).
 - Git branches and tags follow the Cybergate naming rules (REF-05).
 - The release follows the Cybergate release readiness guide (REF-06).
@@ -317,7 +317,8 @@ The app uses one PostgreSQL database with one table.
 | NFR-009 | Reliability | A failed test shall stop the pipeline. No image from that commit shall reach Docker Hub. |
 | NFR-010 | Reliability | Tasks shall stay after `docker compose down` and `docker compose up`. |
 | NFR-011 | Maintainability | Each job in `.gitlab-ci.yml` shall have short comments that explain its steps. |
-| NFR-012 | Portability | The full app shall start on any machine with Docker using one `docker compose up` command. |
+| NFR-012 | Flexibility | The full app shall start on any machine with Docker using one `docker compose up` command. |
+| NFR-013 | Compatibility | The app shall run on the shared test server next to other apps. It shall use its own folder and its own host port. |
 
 ### 3.9 Supporting Information
 
@@ -544,6 +545,7 @@ Source codes:
 | NFR-010 | MTG | Test | TC-011 |
 | NFR-011 | LRN | Inspection | Read `.gitlab-ci.yml` |
 | NFR-012 | MTG | Demonstration | TC-009 |
+| NFR-013 | MTG | Inspection | Read `docker-compose.yml` |
 
 ### Appendix D: Project Plan
 

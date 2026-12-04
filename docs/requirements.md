@@ -129,7 +129,7 @@ The product is new. It does not connect to school systems. It reuses lessons lea
 | ID | Document |
 | --- | --- |
 | REF-01 | ISO/IEC/IEEE 29148:2018. Requirements engineering. |
-| REF-02 | ISO/IEC 25010. Software product quality model. |
+| REF-02 | ISO/IEC 25010:2023. Product quality model. |
 | REF-03 | IEEE 730. Software quality assurance processes. |
 | REF-04 | ISO/IEC/IEEE 29119-3. Test documentation. |
 | REF-05 | Cybergate best practices (`references/cybergate_best_practices.md`). Git branch and tag names. |
@@ -280,7 +280,7 @@ These requirements are not part of the first release. They are here so that the 
 
 ### 3.3 Usability Requirements
 
-| ID | Area (ISO/IEC 25010) | Requirement |
+| ID | Area (ISO/IEC 25010:2023) | Requirement |
 | --- | --- | --- |
 | NFR-001 | Interaction capability | A new student shall start a first lesson within 3 minutes of sign up without help. |
 | NFR-002 | Interaction capability | Every screen shall work without side scrolling on screens from 360px wide. |
@@ -290,7 +290,7 @@ These requirements are not part of the first release. They are here so that the 
 
 ### 3.4 Performance Requirements
 
-| ID | Area (ISO/IEC 25010) | Requirement |
+| ID | Area (ISO/IEC 25010:2023) | Requirement |
 | --- | --- | --- |
 | NFR-006 | Performance efficiency | For 90% of turns the agent should start to speak within 2 seconds after the student stops. |
 | NFR-007 | Performance efficiency | The voice session shall connect within 5 seconds after the student taps "Start". |
@@ -326,7 +326,7 @@ Phase 2 adds `admins` and `teachers` and `classes` tables. Phase 3 adds `parents
 ### 3.7 Standards Compliance
 
 - This document follows ISO/IEC/IEEE 29148:2018 (REF-01).
-- Quality requirements use the ISO/IEC 25010 areas (REF-02).
+- Quality requirements use the quality characteristics of ISO/IEC 25010:2023 (REF-02). Availability is part of Reliability. Confidentiality is part of Security. Flexibility was called Portability in the 2011 version.
 - The QA plan follows IEEE 730 (REF-03). The test report follows ISO/IEC/IEEE 29119-3 (REF-04).
 - Git branches and tags follow the Cybergate naming rules (REF-05).
 - The release follows the Cybergate release readiness guide (REF-06).
@@ -342,12 +342,13 @@ Phase 2 adds `admins` and `teachers` and `classes` tables. Phase 3 adds `parents
 | NFR-014 | Security | All traffic shall use HTTPS. Audio shall use encrypted WebRTC. |
 | NFR-015 | Security | API keys shall stay on the server. The browser shall get only a short-lived LiveKit token. |
 | NFR-016 | Security | A student shall see only their own progress. |
-| NFR-017 | Privacy | A parent shall be able to ask for the student's data to be deleted. The team shall delete it within 7 days. |
+| NFR-017 | Security (confidentiality) | A parent shall be able to ask for the student's data to be deleted. The team shall delete it within 7 days. |
 | NFR-018 | Reliability | When an AI service fails the agent shall end the session with a message. The progress so far shall stay saved. |
-| NFR-019 | Availability | The app should be online 99% of the time during the pilot. |
+| NFR-019 | Reliability (availability) | The app should be online 99% of the time during the pilot. |
 | NFR-020 | Maintainability | Lesson content shall be data and not code. Phase 2 admins can then edit it without a release. |
 | NFR-021 | Maintainability | The voice approach shall sit behind one module. So the team can switch approach without changing the rest of the app. |
-| NFR-022 | Portability | The app shall work on the latest Chrome on Android and Safari on iPhone. It shall also work on Chrome on a laptop. |
+| NFR-022 | Flexibility | The app shall work on the latest Chrome on Android and Safari on iPhone. It shall also work on Chrome on a laptop. |
+| NFR-023 | Compatibility | The voice agent shall reach the backend only through the `/api/agent` routes with a shared token. The web app shall never call these routes. |
 
 ### 3.9 Supporting Information
 
@@ -649,6 +650,7 @@ Source codes:
 | NFR-020 | MTG | Inspection | Read the lesson data files |
 | NFR-021 | RISK | Inspection | Code review |
 | NFR-022 | MTG | Test | TC-047 |
+| NFR-023 | MTG | Inspection | Read the web Nginx config |
 
 ### Appendix D: Project Plan
 
