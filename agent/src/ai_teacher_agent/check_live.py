@@ -39,7 +39,7 @@ async def _check(label: str, language: str | None = config.LIVE_LANGUAGE, **opti
             async for message in session.receive():
                 if message.server_content and message.server_content.turn_complete:
                     break
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         print(f"FAILED  {label}: {type(e).__name__}: {str(e)[:300]}")
         return False
     print(f"OK      {label}")

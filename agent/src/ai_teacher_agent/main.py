@@ -14,14 +14,22 @@ import logging
 
 from livekit import agents
 from livekit.agents import AgentSession, JobContext, room_io
-from livekit.agents.voice.events import CloseEvent, ConversationItemAddedEvent, UserStateChangedEvent
+from livekit.agents.voice.events import (
+    CloseEvent,
+    ConversationItemAddedEvent,
+    UserStateChangedEvent,
+)
 from livekit.plugins import noise_cancellation, silero
 
 from . import config
 from .agent import AiTeacherAgent, SessionState, finish
 from .client import BackendClient, BackendUnavailable
 from .prompts import (
-    build_system_prompt, initial_greeting_prompt, silence_goodbye, silence_reprompt, time_limit_goodbye,
+    build_system_prompt,
+    initial_greeting_prompt,
+    silence_goodbye,
+    silence_reprompt,
+    time_limit_goodbye,
 )
 from .tracing import setup_langfuse
 from .voice import session_models

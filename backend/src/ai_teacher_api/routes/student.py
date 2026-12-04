@@ -8,10 +8,22 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from .. import config
-from ..auth import create_otp, current_student, normalize_phone, now, student_token, use_otp
+from ..auth import (
+    create_otp,
+    current_student,
+    normalize_phone,
+    now,
+    student_token,
+    use_otp,
+)
 from ..db import get_db
 from ..learning import (
-    lesson_items, minutes_used_today, progress_row, streak_days, topics_for_grade, visible_topics,
+    lesson_items,
+    minutes_used_today,
+    progress_row,
+    streak_days,
+    topics_for_grade,
+    visible_topics,
 )
 from ..livekit_token import lesson_token
 from ..models import LessonSession, OtpCode, Progress, QuizAttempt, Student

@@ -75,6 +75,11 @@ Flow of a lesson: the web app calls `POST /api/sessions` → the API checks the 
 
 Each part has its own lock: `agent/uv.lock`, `backend/uv.lock`, `web/package-lock.json`. Docker uses `uv sync --locked` and `npm ci`, so change dependencies with `uv add` / `uv remove` / `npm install`. Agent: Python ≥3.11,<3.14 (3.14 fails: `livekit-blingfire` has no wheel), LiveKit Agents 1.9.x. `agent/pyproject.toml` has `[tool.uv] required-environments` for macOS x86_64 and Linux x86_64: the development Mac is Intel and new `onnxruntime` releases have no Intel Mac wheel, so keep that block. Check LiveKit APIs in the installed package (`agent/.venv/lib/python3.11/site-packages/livekit/`), not from memory.
 
+## Code checks
+
+- Pre-commit hooks run on every commit: file hygiene, gitleaks (secrets) and `ruff check` (`ruff.toml`). Run them all with `uvx pre-commit run --all-files`. Do not skip them with `--no-verify`.
+- Dependabot: `.github/dependabot.yml` for GitHub and `.gitlab/dependabot.yml` with `.gitlab/dependabot-ci.yml` for GitLab (dependabot-gitlab, weekly pipeline schedule with `DEPENDABOT=true`). Keep both config files in step.
+
 ## Deployment
 
 There is no CI/CD yet (the SRS asks for GitLab CI/CD later). `docker compose up -d --build` on a VPS builds four containers from the repo root context (one root `.dockerignore`): `db` (postgres:16, volume `db-data`, healthcheck), `api`, `agent` (Vertex key mounted read-only; container name = `AI_AGENT_NAME` = `hutch-ai-teacher-sinhala-agent`, change them together) and `web` (Nginx with the SPA; proxies `/api` to `api:8000` and returns 404 for `/api/agent/`). Bridge network, not host. Only `web` has a host port: `127.0.0.1:${WEB_PORT}`. The host Nginx + Certbot adds HTTPS (the microphone needs it). The LiveKit server runs elsewhere; the browser and the agent both connect to `LIVEKIT_URL`. The agent's `download-files` build step needs a placeholder `AGENT_API_KEY` because `main.py` checks it at import: keep it. Containers run as UID 10001, so the key file must be readable by it.

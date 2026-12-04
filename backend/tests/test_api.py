@@ -1,5 +1,8 @@
-from ai_teacher_api.answers import is_correct, normalize
+from datetime import UTC
+
 from conftest import AGENT
+
+from ai_teacher_api.answers import is_correct, normalize
 
 
 def test_normalize_and_accepted_answers():
@@ -112,7 +115,7 @@ def test_minutes_count_from_local_midnight(client, student, monkeypatch):
     """A session in the first hours of the local day counts for today. Local midnight
     in UTC+14 is 10:00 UTC the day before, so this fails if the day start is not
     turned into UTC before the query (SQLite compares the times as text)."""
-    from datetime import timedelta, timezone
+    from datetime import timedelta
 
     from ai_teacher_api import config, learning
     from ai_teacher_api.db import SessionLocal
@@ -122,7 +125,7 @@ def test_minutes_count_from_local_midnight(client, student, monkeypatch):
     client.post(f"/api/agent/sessions/{sid}/end", json={"end_reason": "finished", "minutes": 5}, headers=AGENT)
     with SessionLocal() as db:
         # Stored in UTC, as the app does (auth.now)
-        start = learning._local_day_start().astimezone(timezone.utc) + timedelta(seconds=30)
+        start = learning._local_day_start().astimezone(UTC) + timedelta(seconds=30)
         db.get(LessonSession, sid).started_at = start
         db.commit()
     assert client.get("/api/me", headers=student).json()["minutes_left_today"] == 55
