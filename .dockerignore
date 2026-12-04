@@ -26,6 +26,7 @@ web/dist/
 
 # Not needed at run time
 docs/
+deploy/
 readme.md
 CLAUDE.md
 backend/tests/

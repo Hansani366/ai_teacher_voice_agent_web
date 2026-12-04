@@ -26,6 +26,11 @@ def env_bool(name: str, default: str) -> bool:
     return (env(name, default) or "").lower() == "true"
 
 
+# ---------- Release ----------
+# The Git tag of a release or the short commit hash. The pipeline sets it as a build
+# argument. The deploy job checks that /api/health returns the release tag.
+APP_VERSION = env("APP_VERSION", "dev") or "dev"
+
 # ---------- Database ----------
 DATABASE_URL = env("DATABASE_URL", "postgresql+psycopg://ai_teacher:ai_teacher@localhost:5432/ai_teacher")
 

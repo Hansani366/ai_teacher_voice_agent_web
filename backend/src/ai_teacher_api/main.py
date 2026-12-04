@@ -6,7 +6,9 @@ Run with `uv run python -m ai_teacher_api` (from backend/).
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Response, status
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 
 from . import config
 from .db import Base, SessionLocal, engine
@@ -31,8 +33,15 @@ app.include_router(agent.router)
 
 
 @app.get("/api/health")
-def health() -> dict:
-    return {"ok": True}
+def health(response: Response) -> dict:
+    """Status and version. The deploy job passes only when the version is the release tag."""
+    try:
+        with SessionLocal() as db:
+            db.execute(text("SELECT 1"))
+    except SQLAlchemyError:
+        response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+        return {"ok": False, "status": "error", "database": "down", "version": config.APP_VERSION}
+    return {"ok": True, "status": "ok", "database": "ok", "version": config.APP_VERSION}
 
 
 def run() -> None:

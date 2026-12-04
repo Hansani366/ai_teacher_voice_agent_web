@@ -32,7 +32,7 @@ Install the dependencies once:
 Run all four after every change. All four must pass.
 
 ```bash
-# Backend: 11 tests on SQLite
+# Backend: 12 tests on SQLite
 (cd backend && uv run pytest -q)
 
 # Agent: every module imports (a fake key is enough)

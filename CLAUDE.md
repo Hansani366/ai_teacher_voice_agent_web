@@ -16,7 +16,7 @@ One repo, three parts: `agent/` (LiveKit Agents worker, Python), `backend/` (Fas
 # backend/ (API on :8000)
 uv sync
 DATABASE_URL=sqlite:///./dev.db uv run python -m ai_teacher_api
-uv run pytest -q                                   # 11 tests on SQLite (tests/conftest.py)
+uv run pytest -q                                   # 12 tests on SQLite (tests/conftest.py)
 uv run pytest -q tests/test_api.py::test_delete_me # one test
 
 # agent/
@@ -82,7 +82,9 @@ Each part has its own lock: `agent/uv.lock`, `backend/uv.lock`, `web/package-loc
 
 ## Deployment
 
-There is no CI/CD yet (the SRS asks for GitLab CI/CD later). `docker compose up -d --build` on a VPS builds four containers from the repo root context (one root `.dockerignore`): `db` (postgres:16, volume `db-data`, healthcheck), `api`, `agent` (Vertex key mounted read-only; container name = `AI_AGENT_NAME` = `hutch-ai-teacher-sinhala-agent`, change them together) and `web` (Nginx with the SPA; proxies `/api` to `api:8000` and returns 404 for `/api/agent/`). Bridge network, not host. Only `web` has a host port: `127.0.0.1:${WEB_PORT}`. The host Nginx + Certbot adds HTTPS (the microphone needs it). The LiveKit server runs elsewhere; the browser and the agent both connect to `LIVEKIT_URL`. The agent's `download-files` build step needs a placeholder `AGENT_API_KEY` because `main.py` checks it at import: keep it. Containers run as UID 10001, so the key file must be readable by it.
+Releases go through `.gitlab-ci.yml` (SRS FR-053 to FR-060, the week 23 pipeline steps): `lint-python`, `test-api`, `test-agent` (import check), `test-web` → `build-images` (three images from the repo root context, handed on through the project's GitLab Container Registry as `pipeline-$CI_PIPELINE_ID`, because a `docker save` artifact is over GitLab's 100 MB limit) → `push-images` (Docker Hub; protected refs only, because the Docker Hub secrets are protected variables) → `deploy-pilot` (release tags `vX.Y.Z[-alpha|beta|pre-release.N]` only). The deploy job copies `docker-compose.yml` and `deploy/remote_deploy.sh` over SSH; the script writes `release.env` (`API_IMAGE`, `AGENT_IMAGE`, `WEB_IMAGE`, `APP_TAG`) and runs `docker compose --env-file .env --env-file release.env up -d --no-build --wait`. Then the job polls `APP_URL/api/health` until `version` equals the tag: **keep `APP_VERSION` (backend build arg → `config.APP_VERSION` → `/api/health`) working end to end.** The server keeps its own `.env` and Vertex key; the pipeline never sends app secrets. The agent has `stop_grace_period: 21m` so a release lets running lessons finish (LiveKit drains on SIGTERM); that makes a deploy take up to 21 minutes. `docker compose up -d --build` still works for local runs and emergencies (images tagged `local`).
+
+Compose runs four containers (one root `.dockerignore`): `db` (postgres:16, volume `db-data`, healthcheck), `api`, `agent` (Vertex key mounted read-only; container name = `AI_AGENT_NAME` = `hutch-ai-teacher-sinhala-agent`, change them together) and `web` (Nginx with the SPA; proxies `/api` to `api:8000` and returns 404 for `/api/agent/`). Bridge network, not host. Only `web` has a host port: `127.0.0.1:${WEB_PORT}`. The host Nginx + Certbot adds HTTPS (the microphone needs it). The LiveKit server runs elsewhere; the browser and the agent both connect to `LIVEKIT_URL`. The agent's `download-files` build step needs a placeholder `AGENT_API_KEY` because `main.py` checks it at import: keep it. Containers run as UID 10001, so the key file must be readable by it.
 
 `docs/deployment_guide.md` is the step-by-step guide. Keep it in sync when ports, settings or steps change. `SMS_PROVIDER=console`, `OTP_TEST_CODE`, `REQUIRE_TEACHER_REVIEW=false` and `LANGFUSE_ALLOW_PII=true` are for test servers with adult testers only (ISD-025).
 

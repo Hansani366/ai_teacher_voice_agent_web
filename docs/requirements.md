@@ -9,7 +9,7 @@
 | Reviewed by | Not yet reviewed |
 | Planned period | Week 24 to Week 26 (09-11-2026 to 29-11-2026) |
 | Standard | ISO/IEC/IEEE 29148:2018 |
-| Status | Version 1.1 (waiting for review) |
+| Status | Version 1.2 (waiting for review) |
 
 ### Version history
 
@@ -17,6 +17,7 @@
 | --- | --- | --- |
 | 1.0 | 09-11-2026 | First draft after the requirement meeting |
 | 1.1 | 21-11-2026 | Added the Industry Scoping Document as REF-15. |
+| 1.2 | 04-12-2026 | Wrote the GitLab CI/CD deployment as FR-053 to FR-060 with the test cases TC-049 to TC-055. Sections 3.1.3 and 3.9.5 and Appendix D already asked for it. |
 
 ## 1. Introduction
 
@@ -277,6 +278,21 @@ These requirements are not part of the first release. They are here so that the 
 | FR-050 | A parent shall log in with the mobile number used at sign up. | Phase 3 |
 | FR-051 | A parent shall see the progress of each of their children. | Phase 3 |
 | FR-052 | A parent should get a short weekly SMS summary. | Phase 3 |
+
+#### 3.2.9 Deployment pipeline
+
+The app uses the pipeline steps from the week 23 CI/CD training project (REF-13).
+
+| ID | Requirement | Priority |
+| --- | --- | --- |
+| FR-053 | The repository shall have a `.gitlab-ci.yml` file with four stages: test and build and push and deploy. | Must |
+| FR-054 | The test stage shall run the backend pytest tests and a lint check. A failed test shall stop the pipeline. | Must |
+| FR-055 | The build stage shall build the API and agent and web images. The push stage shall push them to Docker Hub with the short commit hash. A release shall also get the Git tag name. | Must |
+| FR-056 | The deploy stage shall run only when a release tag is pushed. It shall connect to the server over SSH. Then it shall pull the new images and restart the app with Docker Compose. | Must |
+| FR-057 | After deployment the pipeline shall call `GET /api/health`. The job shall fail if the version in the response is not the release tag. | Must |
+| FR-058 | The team shall be able to roll back by deploying an older release tag again. | Must |
+| FR-059 | The Docker Hub token and the SSH key shall be masked and protected GitLab CI variables. The app secrets shall stay in the `.env` file on the server. The pipeline shall not hold them. | Must |
+| FR-060 | A new release should let running lessons finish before the old agent stops. | Should |
 
 ### 3.3 Usability Requirements
 
@@ -546,6 +562,13 @@ QA:
 | TC-046 | Ask the team to delete a test student | Data is deleted within 7 days. |
 | TC-047 | Run every main flow on Chrome on Android and Safari on iPhone and a laptop | All flows work. |
 | TC-048 | Ask pilot students to rate the explanations | At least 80% rate them "easy to understand". |
+| TC-049 | Push a commit to the main branch with all tests passing | Test and build and push stages pass. The deploy stage does not run. |
+| TC-050 | Push a commit with a failing test | The pipeline stops at the test stage. No new image appears in Docker Hub. |
+| TC-051 | Push a release tag such as `v1.0.0-alpha.1` | Deploy runs. `GET /api/health` returns the tag as the version. A short test lesson works. |
+| TC-052 | Push a release tag while the API cannot start | The health check fails. The deploy job fails. |
+| TC-053 | Roll back to the last working tag | The app runs the older version. The health API shows the older tag. |
+| TC-054 | Read all job logs of a release pipeline | No token or password or key shows in the logs. |
+| TC-055 | Push a release tag while a test lesson is running | The lesson goes on to the end. The next lesson uses the new agent. |
 
 ### 4.4 Acceptance Criteria
 
@@ -580,6 +603,7 @@ Source codes:
 - **WXP**: lessons from the WebXPay voice agent
 - **PRV**: child safety and privacy (REF-12)
 - **RISK**: risk review in Appendix E
+- **CICD**: the week 23 CI/CD training project (REF-13)
 
 | Requirement | Source | Verification method | Test case |
 | --- | --- | --- | --- |
@@ -628,6 +652,14 @@ Source codes:
 | FR-043 | RISK | Test | TC-031 |
 | FR-044 | RISK | Inspection | TC-032 |
 | FR-045 to FR-052 | MTG | Not tested in phase 1 | Test in phase 2 and phase 3 |
+| FR-053 | CICD | Inspection | TC-049 |
+| FR-054 | CICD | Test | TC-050 |
+| FR-055 | CICD | Test | TC-049 and TC-051 |
+| FR-056 | CICD | Test | TC-049 and TC-051 |
+| FR-057 | RISK | Test | TC-052 |
+| FR-058 | RISK | Test | TC-053 |
+| FR-059 | RISK | Inspection | TC-054 |
+| FR-060 | RISK | Test | TC-055 |
 | NFR-001 | VUX | Demonstration | TC-033 |
 | NFR-002 | VUX | Test | TC-034 |
 | NFR-003 | VUX | Inspection | TC-034 |
@@ -670,7 +702,9 @@ Week 26 has only four working days. Tuesday 24-11-2026 is Il Full Moon Poya Day.
 
 - Deploy the app with Docker Compose on a cloud VPS.
 - Use a domain name with an HTTPS certificate from Certbot.
-- Deploy through the GitLab CI/CD pipeline on a release tag (REF-13).
+- Deploy through the GitLab CI/CD pipeline on a release tag (REF-13 and section 3.2.9).
+- Release outside school hours. The old agent first finishes the lessons that are running (FR-060).
+- Roll back by deploying the last working tag again (FR-058).
 - Name branches and tags with the Cybergate naming rules (REF-05).
 - Check the app with a short test lesson after each deployment.
 - Monitor the cost per lesson minute and the latency each day during the pilot.
