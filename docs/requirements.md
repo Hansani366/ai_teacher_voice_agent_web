@@ -9,7 +9,7 @@
 | Reviewed by | Not yet reviewed |
 | Planned period | Week 24 to Week 26 (09-11-2026 to 29-11-2026) |
 | Standard | ISO/IEC/IEEE 29148:2018 |
-| Status | Version 1.2 (waiting for review) |
+| Status | Version 1.3 (waiting for review) |
 
 ### Version history
 
@@ -18,6 +18,7 @@
 | 1.0 | 09-11-2026 | First draft after the requirement meeting |
 | 1.1 | 21-11-2026 | Added the Industry Scoping Document as REF-15. |
 | 1.2 | 04-12-2026 | Wrote the GitLab CI/CD deployment as FR-053 to FR-060 with the test cases TC-049 to TC-055. Sections 3.1.3 and 3.9.5 and Appendix D already asked for it. |
+| 1.3 | 04-12-2026 | Section 4.2: the test plan follows ISO/IEC/IEEE 29119-3 and not IEEE 730. IEEE 730 is for the QA plan. |
 
 ## 1. Introduction
 
@@ -502,7 +503,7 @@ Developer testing:
 
 QA:
 
-- Write a test plan that follows IEEE 730 (REF-03).
+- Write a test plan that follows ISO/IEC/IEEE 29119-3 (REF-04). IEEE 730 (REF-03) is for the QA plan and not for the test plan.
 - Build a test set of 50 grammar questions with correct answers. The English teacher checks it.
 - Build a quiz test set of 100 spoken answers. Half are right and half are wrong.
 - Run every test case in section 4.3 on Android and iPhone and a laptop.
