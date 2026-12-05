@@ -561,14 +561,32 @@ export function Settings() {
   );
 }
 
-// ---------- about ----------
-// TODO(hutch): put the real Hutch and Cybergate logos here when Hutch approves
-// them. The partner sites are plain text, not links: a link from a children's
-// app to a company's sales pages could count as advertising (ISD-024).
+// ---------- partners (settings and about) ----------
+// The logos are in public/logos/. The partner sites are plain text, not links:
+// a link from a children's app to a company's sales pages could count as
+// advertising (ISD-024).
 const PARTNERS: [string, string, string][] = [
   ["hutch", "Hutch", "hutch.lk"],
   ["cybergate", "Cybergate", "cybergate.lk"],
 ];
+
+function PartnerCards() {
+  return (
+    <section className="partner-grid" aria-label={t.partners}>
+      {PARTNERS.map(([key, name, site], i) => (
+        <article key={key} className="card partner">
+          <span className="partner-kicker">{i === 0 ? t.poweredBy : t.developedBy}</span>
+          <div className="partner-logo">
+            <img src={`/logos/${key}.png`} alt={name} className="partner-img" loading="lazy" />
+          </div>
+          <span className="partner-site en">{site}</span>
+        </article>
+      ))}
+    </section>
+  );
+}
+
+// ---------- about ----------
 
 export function About() {
   return (
@@ -583,15 +601,7 @@ export function About() {
           <div><span className="chip sky"><Icon name="chip" size={16} color="var(--sky-text)" />{t.aliyaIsAi}</span></div>
         </div>
       </section>
-      <section className="partner-grid" aria-label={t.partners}>
-        {PARTNERS.map(([key, name, site], i) => (
-          <article key={key} className="card partner">
-            <span className="partner-kicker">{i === 0 ? t.poweredBy : t.developedBy}</span>
-            <div className="partner-logo en" role="img" aria-label={name}>{name}</div>
-            <span className="partner-site en">{site}</span>
-          </article>
-        ))}
-      </section>
+      <PartnerCards />
     </AppShell>
   );
 }
