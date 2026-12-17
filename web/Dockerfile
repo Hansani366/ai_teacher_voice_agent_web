@@ -2,7 +2,7 @@
 # Stage 1 builds the React app. Stage 2 serves it with Nginx and proxies /api to the API.
 # syntax=docker/dockerfile:1
 
-FROM node:24-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci
