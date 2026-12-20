@@ -3,12 +3,12 @@ name = "ai-teacher-api"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
-    "fastapi>=0.165.0",
+    "fastapi>=0.168.2",
     "livekit-api>=2.0.1",
     "psycopg[binary]>=3.3.9",
     "pyjwt>=2.15.1",
     "python-dotenv>=1.2.4",
-    "sqlalchemy>=2.1.9",
+    "sqlalchemy>=2.1.10",
     "tzdata>=2026.6",
     "uvicorn[standard]>=0.55.0",
 ]
