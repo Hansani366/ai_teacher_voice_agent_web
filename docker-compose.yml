@@ -15,7 +15,7 @@ name: ai-teacher
 services:
   # PostgreSQL. The data lives in the db-data volume.
   db:
-    image: postgres:16
+    image: postgres:19
     container_name: ai-teacher-db
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-ai_teacher}
